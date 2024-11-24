@@ -3,21 +3,21 @@ DROP TABLE IF EXISTS "android_metadata";
 CREATE TABLE android_metadata (locale TEXT);
 DROP TABLE IF EXISTS "animal_breed_table";
 CREATE TABLE "animal_breed_table" (
-	"id_animalbreedid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	"id_animalbreedid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NULL
 	, "id_breedid" TEXT NOT NULL
 	, "breed_percentage" REAL  NOT NULL
 	);
 DROP TABLE IF EXISTS "animal_cluster_table";
 CREATE TABLE "animal_cluster_table" (
-	"id_animalclusterid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	"id_animalclusterid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NULL
 	, "cluster_date" TEXT NOT NULL
 	, "id_clusterid" INTEGER  NOT NULL
 	);
 DROP TABLE IF EXISTS "animal_drug_table";
 CREATE TABLE "animal_drug_table"
-	("id_animaldrugid" INTEGER PRIMARY KEY AUTOINCREMENT
+	("id_animaldrugid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NULL
 	, "id_drugid" INTEGER NOT NULL
 	, "drug_date_on" TEXT NOT NULL
@@ -26,17 +26,19 @@ CREATE TABLE "animal_drug_table"
 	, "drug_time_off" TEXT NOT NULL
 	, "drug_dosage" TEXT NOT NULL
 	, "id_druglocationid" INTEGER NOT NULL
+	, FOREIGN KEY("id_animalid") REFERENCES "animal_table"("id_animalid")
+	, FOREIGN KEY("id_druglocationid") REFERENCES "drug_ocation_table"("id_druglocationid")
 	);
 DROP TABLE IF EXISTS "animal_ebv_id_table";
 CREATE TABLE "animal_ebv_id_table"
-	("id_animalebvid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_animalebvid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NULL
 	, "animal_ebv_id" TEXT NOT NULL
 	, "id_ebvcalculationtypeid" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "animal_evaluation_table";
 CREATE TABLE "animal_evaluation_table" 
-	("id_animalevaluationid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_animalevaluationid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NULL 
 	, "trait_name01" INTEGER NOT NULL
 	, "trait_score01" REAL NOT NULL
@@ -91,7 +93,7 @@ CREATE TABLE "animal_evaluation_table"
 	);
 DROP TABLE IF EXISTS "animal_external_file_table";
 CREATE TABLE "animal_external_file_table" 
-	( "id_animalexternalfileid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	( "id_animalexternalfileid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NULL
 	, "animal_external_file_name" TEXT NOT NULL
 	, "animal_external_file_path_from_root" TEXT NOT NULL
@@ -103,7 +105,7 @@ CREATE TABLE "animal_external_file_table"
 	);
 DROP TABLE IF EXISTS "animal_farm_location_history_table";
 CREATE TABLE "animal_farm_location_history_table"
-	("id_animalfarmlocationhistoryid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_animalfarmlocationhistoryid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NULL
 	, "id_farmlocationid" INTEGER NOT NULL
 	, "farm_location_date_in" TEXT NOT NULL 
@@ -111,7 +113,7 @@ CREATE TABLE "animal_farm_location_history_table"
 	);
 DROP TABLE IF EXISTS "animal_feed_table";
 CREATE TABLE "animal_feed_table" 
-	("id_animalfeedid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_animalfeedid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NULL 
 	, "id_feedingredientid" INTEGER NOT NULL 
 	, "start_date_feed" TEXT NOT NULL 
@@ -121,13 +123,13 @@ CREATE TABLE "animal_feed_table"
 	);
 DROP TABLE IF EXISTS "animal_flock_prefix_table";
 CREATE TABLE "animal_flock_prefix_table"
-	("id_animalflockprefixid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_animalflockprefixid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NULL
 	, "id_flockprefixid" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "animal_genetic_characteristic_table";
 CREATE TABLE "animal_genetic_characteristic_table"
-	("id_animalgeneticcharacteristicid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_animalgeneticcharacteristicid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NULL
 	, "id_geneticcharacteristictableid" INTEGER NOT NULL
 	, "id_geneticcharacteristicvalueid" INTEGER NOT NULL
@@ -137,13 +139,13 @@ CREATE TABLE "animal_genetic_characteristic_table"
 	);
 DROP TABLE IF EXISTS "animal_horn_type_table";
 CREATE TABLE "animal_horn_type_table"
-	("id_animalhorntypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_animalhorntypeid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NULL 
 	, "id_horntypeid" INTEGER NOT NUll
 	);
 DROP TABLE IF EXISTS "animal_id_info_table";
 CREATE TABLE "animal_id_info_table" 
-	("id_animalidinfoid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE 
+	("id_animalidinfoid" INTEGER PRIMARY KEY  
 	, "id_animalid" INTEGER NOT NUll
 	, "id_tagtypeid" INTEGER NOT NUll
 	, "id_male_id_tagcolorid" INTEGER NOT NUll
@@ -160,7 +162,7 @@ CREATE TABLE "animal_id_info_table"
 	);
 DROP TABLE IF EXISTS "animal_location_history_table";
 CREATE TABLE "animal_location_history_table" 
-	("id_animallocationhistoryid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_animallocationhistoryid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NUll
 	, "movement_date" TEXT NOT NUll
 	, "from_id_contactsid" INTEGER NOT NUll
@@ -168,7 +170,7 @@ CREATE TABLE "animal_location_history_table"
 	);
 DROP TABLE IF EXISTS "animal_note_table";
 CREATE TABLE "animal_note_table" 
-	("id_animalnoteid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_animalnoteid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NUll
 	, "note_text" TEXT NOT NUll
 	, "note_date" TEXT NOT NUll
@@ -177,7 +179,7 @@ CREATE TABLE "animal_note_table"
 	);
 DROP TABLE IF EXISTS "animal_ownership_history_table";
 CREATE TABLE "animal_ownership_history_table" 
-	("id_animalownershiphistoryid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_animalownershiphistoryid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NUll
 	, "transfer_date" TEXT NOT NUll
 	, "from_id_contactsid" INTEGER NOT NUll
@@ -188,7 +190,7 @@ CREATE TABLE "animal_ownership_history_table"
 	);
 DROP TABLE IF EXISTS "animal_registration_table";
 CREATE TABLE "animal_registration_table" 
-	("id_animalregistrationid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_animalregistrationid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NUll
 	, "registration_number" TEXT NOT NUll
 	, "registry_id_contactsid" INTEGER NOT NUll
@@ -198,7 +200,7 @@ CREATE TABLE "animal_registration_table"
 	, "registration_description" TEXT NOT NUll
 	);
 DROP TABLE IF EXISTS "animal_table";
-CREATE TABLE "animal_table" ("id_animalid" INTEGER PRIMARY KEY  NOT NULL 
+CREATE TABLE "animal_table" ("id_animalid" INTEGER PRIMARY KEY
 	, "animal_name" TEXT NOT NULL 
 	, "id_sexid" INTEGER NOT NULL 
 	, "birth_date" TEXT NOT NULL 
@@ -220,7 +222,7 @@ CREATE TABLE "animal_table" ("id_animalid" INTEGER PRIMARY KEY  NOT NULL
 	);
 DROP TABLE IF EXISTS "animal_tissue_sample_taken_table";
 CREATE TABLE "animal_tissue_sample_taken_table"
-	( "id_animaltissuesampletakenid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	( "id_animaltissuesampletakenid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NUll
 	, "id_tissuesampletypeid" INTEGER NOT NUll
 	, "tissue_sample_date" TEXT NOT NUll
@@ -231,7 +233,7 @@ CREATE TABLE "animal_tissue_sample_taken_table"
 	);
 DROP TABLE IF EXISTS "animal_tissue_test_request_table";
 CREATE TABLE "animal_tissue_test_request_table"
-	( "id_animaltissuetestrequestid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	( "id_animaltissuetestrequestid" INTEGER PRIMARY KEY 
 	, "id_animaltissuesampletakenid" INTEGER NOT NUll
 	, "id_tissuetestid" INTEGER NOT NUll
 	, "id_lab_id_contactsid" INTEGER NOT NUll
@@ -243,7 +245,7 @@ CREATE TABLE "animal_tissue_test_request_table"
 	);
 DROP TABLE IF EXISTS "animals_born_table";
 CREATE TABLE "animals_born_table" 
-	("id_animalsbornid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_animalsbornid" INTEGER PRIMARY KEY 
 	, "id_birthinghistoryid" INTEGER NOT NUll
 	, "id_animalid" INTEGER NOT NULL 
 	, "birth_order" INTEGER NOT NULL 
@@ -252,7 +254,7 @@ CREATE TABLE "animals_born_table"
 	);
 DROP TABLE IF EXISTS "animaltrakker_default_settings_table";
 CREATE TABLE "animaltrakker_default_settings_table" 
-	("id_animaltrakkerdefaultsettingsid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_animaltrakkerdefaultsettingsid" INTEGER PRIMARY KEY 
 	, "owner_id_contactsid" INTEGER NOT NULL
 	, "vet_id_contactsid" INTEGER NOT NULL
 	, "lab_id_contactsid" INTEGER NOT NULL
@@ -316,14 +318,14 @@ CREATE TABLE "animaltrakker_default_settings_table"
 	, "user_system_serial_number" INTEGER);
 DROP TABLE IF EXISTS "birth_type_table";
 CREATE TABLE "birth_type_table" 
-	( "id_birthtypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE 
+	( "id_birthtypeid" INTEGER PRIMARY KEY  
 	, "birth_type" TEXT NOT NULL
 	, "birth_type_abbrev" TEXT NOT NULL
 	, "birth_type_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "birthing_history_table";
 CREATE TABLE "birthing_history_table" 
-	("id_birthinghistoryid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_birthinghistoryid" INTEGER PRIMARY KEY 
 	, "birthing_date" TEXT NOT NUll
 	, "birthing_time" TEXT NOT NUll
 	, "dam_id" INTEGER NOT NUll
@@ -337,7 +339,7 @@ CREATE TABLE "birthing_history_table"
 	);
 DROP TABLE IF EXISTS "breed_table";
 CREATE TABLE "breed_table" 
-	("id_breedid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_breedid" INTEGER PRIMARY KEY 
 	, "breed_name" TEXT NOT NULL
 	, "breed_abbrev" TEXT NOT NULL
 	, "breed_display_order" INTEGER NOT NULL
@@ -346,13 +348,13 @@ CREATE TABLE "breed_table"
 	);
 DROP TABLE IF EXISTS "cluster_calculation_type_table";
 CREATE TABLE "cluster_calculation_type_table" 
-	( "id_clustercalculationtypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	( "id_clustercalculationtypeid" INTEGER PRIMARY KEY 
 	, "cluster_calculation_type" TEXT NOT NULL
 	, "cluster_calcultion_type_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "cluster_name_table";
 CREATE TABLE "cluster_name_table"
-	("id_clusternameid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_clusternameid" INTEGER PRIMARY KEY 
 	, "cluster_name" TEXT NOT NULL
 	, "id_clustercalculationtypeid" INTEGER NOT NULL
 	, "cluster_calculation_id_contactsid" INTEGER NOT NULL
@@ -360,7 +362,7 @@ CREATE TABLE "cluster_name_table"
 	);
 DROP TABLE IF EXISTS "coat_color_table";
 CREATE TABLE "coat_color_table" 
-	("id_coatcolorid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_coatcolorid" INTEGER PRIMARY KEY 
 	, "coat_color" TEXT
 	, "coat_color_abbrev" TEXT
 	, "id_registry_id_contactsid" INTEGER
@@ -368,38 +370,38 @@ CREATE TABLE "coat_color_table"
 	);
 DROP TABLE IF EXISTS "codon136_table";
 CREATE TABLE "codon136_table" 
-	("id_codon136id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_codon136id" INTEGER PRIMARY KEY 
 	, "codon136_alleles" TEXT NOT NULL
 	, "codon136_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "codon141_table";
 CREATE TABLE "codon141_table" 
-	("id_codon141id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_codon141id" INTEGER PRIMARY KEY 
 	, "codon141_alleles" TEXT NOT NULL
 	, "codon141_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "codon154_table";
 CREATE TABLE "codon154_table" 
-	("id_codon154id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_codon154id" INTEGER PRIMARY KEY 
 	,"codon154_alleles" TEXT NOT NULL
 	,"codon154_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "codon171_table";
 CREATE TABLE "codon171_table" 
-	("id_codon171id" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_codon171id" INTEGER PRIMARY KEY 
 	, "codon171_alleles" TEXT NOT NULL
 	, "codon171_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "contacts_country_table";
 CREATE TABLE "contacts_country_table" 
-	("id_contactscountryid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_contactscountryid" INTEGER PRIMARY KEY 
 	, "country_name" TEXT NOT NULL
 	, "country_abbrev" TEXT NOT NULL
 	, "country_name_display_order" INTEGER NOT NULL 
 	);
 DROP TABLE IF EXISTS "contacts_county_table";
 CREATE TABLE "contacts_county_table" 
-	("id_contactscountyid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_contactscountyid" INTEGER PRIMARY KEY 
 	, "county_name" TEXT NOT NULL
 	, "county_abbrev" TEXT NOT NULL
 	, "id_contactsstateid"  INTEGER NOT NULL
@@ -407,14 +409,14 @@ CREATE TABLE "contacts_county_table"
 	);
 DROP TABLE IF EXISTS "contacts_laboratory_table";
 CREATE TABLE "contacts_laboratory_table" 
-	("id_contactslaboratoryid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_contactslaboratoryid" INTEGER PRIMARY KEY 
 	, "id_contactsid" TEXT NOT NUll
 	, "laboratory_display_order" INTEGER NOT NUll
 	, "lab_license_number" INTEGER NOT NUll
 	);
 DROP TABLE IF EXISTS "contacts_note_table";
 CREATE TABLE "contacts_note_table" 
-	("id_contactsnoteid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_contactsnoteid" INTEGER PRIMARY KEY 
 	, "id_contactsid" INTEGER NOT NUll
 	, "contact_note_date" TEXT NOT NUll
 	, "contact_note_time" TEXT NOT NUll
@@ -422,7 +424,7 @@ CREATE TABLE "contacts_note_table"
 	);
 DROP TABLE IF EXISTS "contacts_premise_table";
 CREATE TABLE "contacts_premise_table" 
-	("id_contactspremiseid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_contactspremiseid" INTEGER PRIMARY KEY 
 	, "id_contactsid" TEXT NOT NUll
 	, "id_contactsstateid" TEXT NOT NUll
 	, "state_premise_id" INTEGER NOT NUll -- Boolean TRUE or 1 if the premise id is a state assigned id
@@ -438,7 +440,7 @@ CREATE TABLE "contacts_premise_table"
 	);
 DROP TABLE IF EXISTS "contacts_state_table";
 CREATE TABLE "contacts_state_table" 
-	("id_contactsstateid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_contactsstateid" INTEGER PRIMARY KEY 
 	, "state_name" TEXT NOT NULL
 	, "state_abbrev" TEXT NOT NULL
 	, "id_contactscountryid" INTEGER NOT NULL
@@ -446,7 +448,7 @@ CREATE TABLE "contacts_state_table"
 	);
 DROP TABLE IF EXISTS "contacts_table";
 CREATE TABLE "contacts_table" 
-	("id_contactsid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NUll UNIQUE
+	("id_contactsid" INTEGER PRIMARY KEY 
 	, "contact_last_name" TEXT NOT NUll
 	, "contact_first_name" TEXT NOT NUll
 	, "contact_middle_name" TEXT NOT NUll
@@ -479,13 +481,13 @@ CREATE TABLE "contacts_table"
 	);
 DROP TABLE IF EXISTS "contacts_title_table";
 CREATE TABLE "contacts_title_table" 
-	("id_contactstitleid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_contactstitleid" INTEGER PRIMARY KEY 
 	, "contacts_title" TEXT NOT NULL
 	, "contacts_title_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "contacts_veterinarian_license_table";
 CREATE TABLE "contacts_veterinarian_license_table" 
-	("id_contactsveterinarianlicenseid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_contactsveterinarianlicenseid" INTEGER PRIMARY KEY 
 	, "id_contactsid" TEXT NOT NUll
 	, "vet_license_type" INTEGER NOT NULL
 	, "vet_license_number" TEXT NOT NUll
@@ -495,39 +497,39 @@ CREATE TABLE "contacts_veterinarian_license_table"
 	);
 DROP TABLE IF EXISTS "contacts_veterinarian_table";
 CREATE TABLE "contacts_veterinarian_table" 
-	("id_contactsveterinarianid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_contactsveterinarianid" INTEGER PRIMARY KEY 
 	, "id_contactsid" TEXT NOT NUll
 	);
 DROP TABLE IF EXISTS "custom_evaluation_number_options_table";
 CREATE TABLE [custom_evaluation_number_options_table] 
-	("id_customevaluationnumberoptionsid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_customevaluationnumberoptionsid" INTEGER PRIMARY KEY 
 	, "id_traitid" INTEGER NOT NULL
 	, "custom_eval_number" Integer NOT NULL
 	);
 DROP TABLE IF EXISTS "custom_evaluation_traits_table";
 CREATE TABLE "custom_evaluation_traits_table" 
-	("id_custom_evaluationtraitsid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_custom_evaluationtraitsid" INTEGER PRIMARY KEY 
 	, "id_traitid" INTEGER NOT NULL
 	, "custom_evaluation_item" TEXT NOT NULL
 	, "custom_evaluation_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "death_reason_table";
 CREATE TABLE "death_reason_table" 
-	("id_deathreasonid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_deathreasonid" INTEGER PRIMARY KEY 
 	, "death_reason" TEXT NOT NULL
 	, "id_registry_id_contactsid" INTEGER NOT NULL
 	, "death_reason_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "drug_location_table";
 CREATE TABLE "drug_location_table" 
-	("id_druglocationid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_druglocationid" INTEGER PRIMARY KEY 
 	, "drug_location_name" TEXT NOT NULL
 	, "drug_location_abbrev" TEXT NOT NULL
 	, "drug_location_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "drug_table";
 CREATE TABLE "drug_table" 
-	("id_drugid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NUll UNIQUE
+	("id_drugid" INTEGER PRIMARY KEY 
 	, "id_drugtypeid" INTEGER NOT NUll
 	, "official_drug_name" TEXT NOT NUll
 	, "generic_drug_name" TEXT NOT NUll
@@ -554,62 +556,62 @@ CREATE TABLE "drug_table"
 	);
 DROP TABLE IF EXISTS "drug_type_table";
 CREATE TABLE "drug_type_table" 
-	("id_drugtypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_drugtypeid" INTEGER PRIMARY KEY 
 	, "drug_type" TEXT NOT NULL
 	, "drug_type_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "ebv_calculation_method_table";
 CREATE TABLE "ebv_calculation_method_table"
-	("id_ebvcalculationmethodid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_ebvcalculationmethodid" INTEGER PRIMARY KEY 
 	, "ebv_calculation_method" TEXT NOT NULL
 	, "ebv_calculation_method_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "embryo_freezing_method_table";
 CREATE TABLE "embryo_freezing_method_table" 
-	("id_embryofreezingmethodid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_embryofreezingmethodid" INTEGER PRIMARY KEY 
 	, "embryo_freezing_method_name" TEXT NOT NULL UNIQUE
 	, "embryo_freezing_method_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "embryo_grade_table";
 CREATE TABLE "embryo_grade_table" 
-	("id_embryogradeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_embryogradeid" INTEGER PRIMARY KEY 
 	, "embryo_grade_name" TEXT NOT NULL UNIQUE 
 	, "embryo_grade_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "embryo_stage_table";
 CREATE TABLE "embryo_stage_table" 
-	("id_embryostageid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE 
+	("id_embryostageid" INTEGER PRIMARY KEY  
 	, "embryo_stage_name" TEXT NOT NULL UNIQUE
 	, "embryo_stage_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "evaluation_trait_table";
 CREATE TABLE "evaluation_trait_table" 
-	("id_evaluationtraitid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_evaluationtraitid" INTEGER PRIMARY KEY 
 	, "trait_name" TEXT NOT NULL
 	, "id_evaluationtraittypeid" INTEGER NOT NULL
 	, "evaluation_trait_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "evaluation_trait_type_table";
 CREATE TABLE "evaluation_trait_type_table" 
-	("id_evaluationtraittypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_evaluationtraittypeid" INTEGER PRIMARY KEY 
 	, "trait_type" TEXT NOT NULL
 	, "trait_type_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "external_file_root_folder";
 CREATE TABLE "external_file_root_folder"
-	( "id_externalfilerootfolderid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	( "id_externalfilerootfolderid" INTEGER PRIMARY KEY 
 	, "absolute_path_root" TEXT NOT NULL
 	);
 DROP TABLE IF EXISTS "external_file_type_table";
 CREATE TABLE "external_file_type_table" 
-	("id_externalfiletypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_externalfiletypeid" INTEGER PRIMARY KEY 
 	, "external_file_type" TEXT NOT NULL
 	, "external_file_type_suffix" TEXT NOT NULL
 	, "external_file_type_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "farm_location_table";
 CREATE TABLE "farm_location_table" 
-	("id_farmlocationid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_farmlocationid" INTEGER PRIMARY KEY 
 	, "farm_location_name" TEXT NOT NULL
 	, "farm_location_abbreviation" TEXT NOT NULL
 	, "id_contactsid" INTEGER NOT NULL
@@ -617,7 +619,7 @@ CREATE TABLE "farm_location_table"
 	);
 DROP TABLE IF EXISTS "feed_external_file_table";
 CREATE TABLE "feed_external_file_table" 
-	("id_feedexternalfileid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE 
+	("id_feedexternalfileid" INTEGER PRIMARY KEY  
 	, "id_feedingredientid" INTEGER NOT NULL
 	, "feed_external_file_path" TEXT NOT NULL
 	, "feed_external_file_date" TEXT NOT NULL
@@ -626,7 +628,7 @@ CREATE TABLE "feed_external_file_table"
 	);
 DROP TABLE IF EXISTS "feed_ingredient_table";
 CREATE TABLE "feed_ingredient_table" 
-	("id_feedingredientid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE 
+	("id_feedingredientid" INTEGER PRIMARY KEY  
 	,"feed_ingredient_name" TEXT NOT NULL 
 	,"feed_ingredient_contactsid" INTEGER NOT NULL
 	,"feed_ingredient_cost" REAL NOT NULL
@@ -639,13 +641,13 @@ CREATE TABLE "feed_ingredient_table"
 	);
 DROP TABLE IF EXISTS "female_breeding_table";
 CREATE TABLE "female_breeding_table" 
-	("id_femalebreedingid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE 
+	("id_femalebreedingid" INTEGER PRIMARY KEY  
 	, "id_animalid" INTEGER NOT NUll
 	, "id_malebreedingid" INTEGER NOT NUll
 	);
 DROP TABLE IF EXISTS "flock_book_table";
 CREATE TABLE "flock_book_table" 
-	("id_flockbookid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_flockbookid" INTEGER PRIMARY KEY 
 	, "id_registry_id_contactsid" INTEGER NOT NUll
 	, "flock_book_volume_name" TEXT NOT NUll
 	, "flock_book_publication_date" TEXT NOT NUll
@@ -653,25 +655,25 @@ CREATE TABLE "flock_book_table"
 	);
 DROP TABLE IF EXISTS "flock_prefix_table";
 CREATE TABLE "flock_prefix_table" 
-	("id_flockprefixid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_flockprefixid" INTEGER PRIMARY KEY 
 	, "flock_prefix" TEXT NOT NULL 
 	, "id_contactsid" INTEGER NOT NUll
 	);
 DROP TABLE IF EXISTS "genetic_characteristic_calculation_method_table";
 CREATE TABLE "genetic_characteristic_calculation_method_table"
-	("id_geneticcharacteristiccalculationmethodid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_geneticcharacteristiccalculationmethodid" INTEGER PRIMARY KEY 
 	, "genetic_characteristic_calculation_method" TEXT NOT NULL
 	, "genetic_characteristic_calculation_method_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "genetic_characteristic_table";
 CREATE TABLE "genetic_characteristic_table"
-	("id_geneticcharacteristicid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_geneticcharacteristicid" INTEGER PRIMARY KEY 
 	, "genetic_characteristic_table_name" TEXT NOT NULL
 	, "genetic_characteristic_table_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "horn_type_table";
 CREATE TABLE "horn_type_table" 
-	("id_horntypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE 
+	("id_horntypeid" INTEGER PRIMARY KEY  
 	, "id_contactsid" INTEGER NOT NULL
 	, "horn_type" TEXT NOT NULL
 	, "horn_type_abbrev" TEXT NOT NULL
@@ -679,28 +681,28 @@ CREATE TABLE "horn_type_table"
 	);
 DROP TABLE IF EXISTS "id_location_table";
 CREATE TABLE "id_location_table" 
-	("id_idlocationid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_idlocationid" INTEGER PRIMARY KEY 
 	, "id_location_name" TEXT NOT NULL DEFAULT ('Right Ear')
 	, "id_location_abbrev" TEXT (2) NOT NULL DEFAULT ('RE')
 	, "id_location_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "id_remove_reason_table";
 CREATE TABLE "id_remove_reason_table" 
-	("id_idremovereasonid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_idremovereasonid" INTEGER PRIMARY KEY 
 	, "id_remove_reason" TEXT NOT NULL
 	, "id_remove_reason_display_order" INTEGER NOT NULL
 	, "id_contactsid" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "id_type_table";
 CREATE TABLE "id_type_table" 
-	("id_idtypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_idtypeid" INTEGER PRIMARY KEY 
 	, "id_type_name" TEXT NOT NULL
 	, "id_type_abbrev" TEXT NOT NULL
 	, "id_type_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "lab_test_external_submission_form_table";
 CREATE TABLE "lab_test_external_submission_form_table" 
-	("id_labtestexternalsubmissionformid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_labtestexternalsubmissionformid" INTEGER PRIMARY KEY 
 	, "id_externalfiletypeid" TEXT NOT NULL
 	, "id_tissuetestid" TEXT NOT NULL
 	, "id_contactsid" TEXT NOT NULL
@@ -708,13 +710,13 @@ CREATE TABLE "lab_test_external_submission_form_table"
 	);
 DROP TABLE IF EXISTS "last_evaluation_table";
 CREATE TABLE "last_evaluation_table" 
-	("id_lastevaluationid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE 
+	("id_lastevaluationid" INTEGER PRIMARY KEY  
 	, "id_traitid" INTEGER NOT NULL
 	, "id_unitsid" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "male_breeding_table";
 CREATE TABLE "male_breeding_table" 
-	("id_malebreedingid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_malebreedingid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NUll
 	, "date_male_in" TEXT NOT NUll
 	, "time_male_in" TEXT NOT NUll
@@ -725,14 +727,14 @@ CREATE TABLE "male_breeding_table"
 	);
 DROP TABLE IF EXISTS "management_group_table";
 CREATE TABLE "management_group_table" 
-	("id_managementgroupid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE 
+	("id_managementgroupid" INTEGER PRIMARY KEY  
 	, "management_group" TEXT NOT NULL
 	, "management_group_display_order" INTEGER NOT NULL
 	, "id_contactsid" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "owner_note_table";
 CREATE TABLE "owner_note_table" 
-	("id_ownernoteid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE 
+	("id_ownernoteid" INTEGER PRIMARY KEY  
 	, "id_contactsid" INTEGER NOT NUll
 	, "owner_note_date" TEXT NOT NUll
 	, "owner_note_text" TEXT NOT NUll
@@ -740,7 +742,7 @@ CREATE TABLE "owner_note_table"
 	);
 DROP TABLE IF EXISTS "owner_registration_table";
 CREATE TABLE "owner_registration_table" 
-	("id_ownerregistrationid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_ownerregistrationid" INTEGER PRIMARY KEY 
 	, "id_contactsid" INTEGER NOT NULL 
 	, "membership_number" TEXT NOT NULL
 	, "id_registry_id_contactsid" INTEGER NOT NULL 
@@ -757,14 +759,14 @@ CREATE TABLE "owner_registration_table"
 	);
 DROP TABLE IF EXISTS "predefined_notes_table";
 CREATE TABLE "predefined_notes_table" 
-	("id_predefinednotesid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE 
+	("id_predefinednotesid" INTEGER PRIMARY KEY  
 	, "predefined_note_text" TEXT NOT NULL
 	, "id_contactsid" INTEGER NOT NULL
 	, "predefined_note_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "registration_type_table";
 CREATE TABLE "registration_type_table" 
-	("id_registrationtypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_registrationtypeid" INTEGER PRIMARY KEY 
 	, "id_contactsid" INTEGER NOT NUll
 	, "registration_type" TEXT NOT NUll
 	, "registration_type_abbrev" TEXT NOT NUll
@@ -772,7 +774,7 @@ CREATE TABLE "registration_type_table"
 	);
 DROP TABLE IF EXISTS "registry_info_table";
 CREATE TABLE "registry_info_table" 
-	("id_registryinfoid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_registryinfoid" INTEGER PRIMARY KEY 
 	, "id_contactsid" INTEGER NOT NUll
 	, "registry_founded_date" TEXT NOT NUll
 	, "registry_closed_date" TEXT NOT NUll
@@ -781,7 +783,7 @@ CREATE TABLE "registry_info_table"
 	);
 DROP TABLE IF EXISTS "registry_membership_region_table";
 CREATE TABLE "registry_membership_region_table" 
-	("id_registrymembershipregionid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_registrymembershipregionid" INTEGER PRIMARY KEY 
 	, "id_contactsid" INTEGER NOT NUll
 	, "membership_region" TEXT NOT NUll
 	, "membership_region_number" INTEGER NOT NUll
@@ -789,7 +791,7 @@ CREATE TABLE "registry_membership_region_table"
 	);
 DROP TABLE IF EXISTS "registry_membership_status_table";
 CREATE TABLE "registry_membership_status_table" 
-	("id_registrymembershipstatusid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_registrymembershipstatusid" INTEGER PRIMARY KEY 
 	, "id_contactsid" INTEGER NOT NUll
 	, "membership_status" TEXT NOT NUll
 	, "membership_status_abbrev" TEXT NOT NUll
@@ -797,7 +799,7 @@ CREATE TABLE "registry_membership_status_table"
 	);
 DROP TABLE IF EXISTS "registry_membership_type_table";
 CREATE TABLE "registry_membership_type_table"
-	("id_registrymembershiptypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_registrymembershiptypeid" INTEGER PRIMARY KEY 
 	, "id_contactsid" INTEGER NOT NUll
 	, "membership_type" TEXT NOT NUll
 	, "membership_type_abbrev" TEXT NOT NUll
@@ -805,27 +807,27 @@ CREATE TABLE "registry_membership_type_table"
 	);
 DROP TABLE IF EXISTS "scrapie_flock_table";
 CREATE TABLE "scrapie_flock_table" 
-	("id_scrapieflockid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_scrapieflockid" INTEGER PRIMARY KEY 
 	, "scrapie_flockid" TEXT NOT NULL
 	, "id_contactsid" INTEGER NOT NULL
 	, "scrapie_flock_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "semen_extender_table";
 CREATE TABLE "semen_extender_table" (
-	"id_semenextenderid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	"id_semenextenderid" INTEGER PRIMARY KEY 
 	, "semen_extender_name" TEXT NOT NULL
 	, "semen_extender_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "service_type_table";
 CREATE TABLE "service_type_table" 
-	("id_servicetypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_servicetypeid" INTEGER PRIMARY KEY 
 	, "service_type" TEXT NOT NULL
 	, "service_abbrev" TEXT NOT NULL
 	, "service_type_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "sex_table";
 CREATE TABLE "sex_table" 
-	("id_sexid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_sexid" INTEGER PRIMARY KEY 
 	, "sex_name" TEXT NOT NULL 
 	, "sex_abbrev" TEXT NOT NULL
 	, "sex_standard" TEXT NOT NULL
@@ -835,7 +837,7 @@ CREATE TABLE "sex_table"
 	);
 DROP TABLE IF EXISTS "sheep_ebv_date_ranges_table";
 CREATE TABLE "sheep_ebv_date_ranges_table" 
-	("id_sheepebvdaterangesid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE 
+	("id_sheepebvdaterangesid" INTEGER PRIMARY KEY  
 	, "age_name" TEXT NOT NULL
 	, "lambplan_minimum_days" INTEGER NOT NULL
 	, "lambplan_maximum_days" INTEGER NOT NULL
@@ -856,7 +858,7 @@ CREATE TABLE "sheep_ebv_nsip_cross_reference_table"
 	);
 DROP TABLE IF EXISTS "sheep_ebv_table";
 CREATE TABLE "sheep_ebv_table" 
-	("id_sheepebvid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_sheepebvid" INTEGER PRIMARY KEY 
 	, "sheep_id" INTEGER NOT NULL
 	, "ebv_date" TEXT NOT NULL
 	, "usa_maternal_index" REAL NOT NULL
@@ -1044,7 +1046,7 @@ CREATE TABLE "sheep_ebv_table"
 	);
 DROP TABLE IF EXISTS "sheep_fleece_weight_adjustment_table";
 CREATE TABLE "sheep_fleece_weight_adjustment_table" 
-	("id_sheepfleeceweightadjustmentid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_sheepfleeceweightadjustmentid" INTEGER PRIMARY KEY 
 	, "adjustment_name" TEXT NOT NULL
 	, "ewe_age_2yr" REAL NOT NULL
 	, "ewe_age_3yr" REAL NOT NULL
@@ -1055,7 +1057,7 @@ CREATE TABLE "sheep_fleece_weight_adjustment_table"
 	);
 DROP TABLE IF EXISTS "sheep_lambs_born_adjustment_table";
 CREATE TABLE "sheep_lambs_born_adjustment_table" 
-	("id_sheeplambsbornadjustmentid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_sheeplambsbornadjustmentid" INTEGER PRIMARY KEY 
 	, "adjustment_name" TEXT NOT NULL
 	, "ewe_age_1yr" REAL NOT NULL
 	, "ewe_age_2yr" REAL NOT NULL
@@ -1090,7 +1092,7 @@ CREATE TABLE "sheep_weaning_adjustment_table"
 	);
 DROP TABLE IF EXISTS "species_table";
 CREATE TABLE "species_table" 
-	("id_speciesid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_speciesid" INTEGER PRIMARY KEY 
 	, "species_common_name" TEXT NOT NULL
 	, "species_generic_name" TEXT NOT NULL
 	, "species_scientific_family" TEXT NOT NULL
@@ -1099,7 +1101,7 @@ CREATE TABLE "species_table"
 	);
 DROP TABLE IF EXISTS "stored_embryo_table";
 CREATE TABLE "stored_embryo_table" 
-	("id_storedembryoid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE 
+	("id_storedembryoid" INTEGER PRIMARY KEY  
 	, "sire_id" INTEGER NOT NUll
 	, "dam_id" INTEGER NOT NUll
 	, "number_embryos_total" INTEGER NOT NUll
@@ -1118,7 +1120,7 @@ CREATE TABLE "stored_embryo_table"
 	);
 DROP TABLE IF EXISTS "stored_semen_table";
 CREATE TABLE "stored_semen_table" 
-	("id_storedsemenid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NUll UNIQUE
+	("id_storedsemenid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NUll
 	, "number_straws" INTEGER NOT NUll
 	, "straws_per_insemination" TEXT NOT NUll 
@@ -1135,7 +1137,7 @@ CREATE TABLE "stored_semen_table"
 	);
 DROP TABLE IF EXISTS "tag_color_table";
 CREATE TABLE "tag_color_table" 
-	( "id_tagcolorid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	( "id_tagcolorid" INTEGER PRIMARY KEY 
 	, "tag_color_name" TEXT NOT NULL
 	, "tag_color_abbrev" TEXT NOT NULL
 	, "tag_color_display_order" INTEGER NOT NULL
@@ -1150,35 +1152,35 @@ CREATE TABLE "temp_registration_cross_ref_table"
 	);
 DROP TABLE IF EXISTS "tissue_sample_container_type_table";
 CREATE TABLE "tissue_sample_container_type_table"
-	( "id_tissuesamplecontainertypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	( "id_tissuesamplecontainertypeid" INTEGER PRIMARY KEY 
 	, "tissue_sample_container_name" TEXT NOT NULL
 	, "tissue_sample_container_abbrev" TEXT NOT NULL
 	, "tissue_sample_container_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "tissue_sample_type_table";
 CREATE TABLE "tissue_sample_type_table"
-	( "id_tissuesampletypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	( "id_tissuesampletypeid" INTEGER PRIMARY KEY 
 	, "tissue_sample_type_name" TEXT NOT NULL
 	, "tissue_sample_type_abbrev" TEXT NOT NULL
 	, "tissue_sample_type_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "tissue_test_table";
 CREATE TABLE tissue_test_table
-	( "id_tissuetestid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	( "id_tissuetestid" INTEGER PRIMARY KEY 
 	, "tissue_test_name" TEXT NOT NULL
 	, "tissue_test_abbrev" TEXT NOT NULL
 	, "tissue_test_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "transfer_reason_table";
 CREATE TABLE "transfer_reason_table" 
-	("id_transferreasonid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_transferreasonid" INTEGER PRIMARY KEY 
 	, "transfer_reason" TEXT NOT NULL
 	, "id_contactsid" INTEGER NOT NULL
 	, "transfer_reason_display_order" INTEGER NOT NULL 
 	);
 DROP TABLE IF EXISTS "units_table";
 CREATE TABLE "units_table" 
-	("id_unitsid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_unitsid" INTEGER PRIMARY KEY 
 	, "units_name" TEXT NOT NULL
 	, "units_abbrev" TEXT NOT NULL
 	, "id_unitstypeid" INTEGER NOT NULL
@@ -1186,13 +1188,13 @@ CREATE TABLE "units_table"
 	);
 DROP TABLE IF EXISTS "units_type_table";
 CREATE TABLE "units_type_table" 
-	("id_unitstypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_unitstypeid" INTEGER PRIMARY KEY 
 	, "unit_type_name" TEXT NOT NULL
 	, "units_type_display_order" INTEGER NOT NULL
 	);
 DROP TABLE IF EXISTS "veterinarian_license_type_table";
 CREATE TABLE "veterinarian_license_type_table" 
-	("id_veterinarianlicensetypeid" INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL UNIQUE
+	("id_veterinarianlicensetypeid" INTEGER PRIMARY KEY 
 	, "vet_license_type" TEXT NOT NUll
 	);
 COMMIT;
