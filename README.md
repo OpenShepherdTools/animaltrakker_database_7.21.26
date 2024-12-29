@@ -1,7 +1,53 @@
-
-
-
-
+# AnimalTrakker® Database
+## Version 5 (2024-05-10)
+### Features
+- Added Mexico, United Kingdom, Australia and New Zealand to country_table pre-filled options
+- Corrected NUll to be NULL for consistency
+- Added genetic_codon112_table to genetic characteristics for sheep flocks. 
+- Added a carcass tag id type for carcass level traceability and evaluation tracking
+- Added Canadian Federal id type to handle old visual official IDs from Canada
+- Added tissue test types for specific FEC counts (Strongyles, Nematodirus, Trichuris spp, Calillarid, Moniezia, Elmeria, and Strongyloides).
+- Added Tissue Test types of GGP Ovine 50k SNP for DNA analysis and NAGP Storage for cloneable samples.
+- Added Blue, Yellow and White top tubes as tissue sample container types. 
+### Bug Fixes
+- Corrected sheep_id to be id_animalid in the sheep_ebv_table
+- Fixed REAL in stored_semen_table
+### Breaking Changes
+- Foreign key constraints added across the entire database as required. 
+- Corrected typo in cluster_calculation_type_table in the display order field.
+- Added columns for either a contact ID or a company ID across the entire database as required.
+- Renamed sheep_ebv_table to sheep_nsip_ebv_table 
+- Renamed animal_ebv_id_table to animal_ebv_table 
+- Added table names to the ebv_calculation_method_table so we know where to go to get the data for each calculation type
+- Renamed sheep_ebv_nsip_cross_reference_table to sheep_ebv_nsip_lambplan_cross_reference_table
+- Corrected sheep_ebv_nsip_lambplan_cross_reference_table Insert statements
+- Removed  the animal_birthing_history table and incorporated the data into either the animal_table records or the female_breeding_table as appropriate. 
+- Renamed tag_color_table to be id_color_table since we use colors for id types other than just tags
+- Changed tags in all references to be ID since more than tags can be an identification. 
+- Deleted animal_horn_type_table and made horn type part of the genetic_characteristics system
+- Made coat color part of the genetic_characteristics system
+- Added predefined items for coat color of red, black, chocolate and white.
+- Removed registry_id from the coat color table. 
+- Completely restructured all the contact and company tables and the premise table for proper many to many relationships.
+- Added tables for companies and contacts for email, phone and website records
+- Re-did all references to a contacts_id to handle the 2 types of contacts, people and companies
+- Renamed all the contacts tables to remove the plural so contacts becomes contact
+- Corrected the animal_location_history_table to be by premise ID not by contact or company name.
+- Removed contact_address_table because it's replaced by the premise_table 
+- Removed all feed tracking tables including
+	- feed_external_file_table
+	- feed_ingredient_table
+- In both stored_embryo_table  and stored_semen_table 
+	- Removed id_animalbreedid to allow for percentage of a breed. 
+	- Added a link to the owner of the sire or at time of collection. 
+	- Added a link to the current owner
+	- Added id_locationcollectedid link to the premise where collected
+	- Removed id_locationid
+- Added created and modified text field for all records for a date record created and date modified for future use. 
+- Added animal name to the animal_registration_table record to handle different names for the same animal in different registries. The name in the animal table is now the call or farm name or one of the registered names. It's up to the user to decide how to use that animal name field. 
+- Added fields in the animaltrakker_default_settings table to handle the contact and company changes, a user serial number and other fields as necessary.
+- Added saved_evaluations_table to store sets of evaluations for use later. 
+- Added animaltrakker_metadata_table to store a sematic version of the database schema.
 ## Version 4 (2024-04-27)
 
 ### Features
