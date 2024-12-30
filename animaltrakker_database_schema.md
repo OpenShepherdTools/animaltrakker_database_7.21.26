@@ -308,22 +308,21 @@ CREATE TABLE IF NOT EXISTS "animal_location_history_table"
 	, FOREIGN KEY (from_id_premiseid) REFERENCES premise_table(id_premiseid)
 	, FOREIGN KEY (to_id_premiseid) REFERENCES premise_table(id_premiseid)
 	);
-CREATE TABLE IF NOT EXISTS "animal_male_breeding_table" (
-	"id_animalmalebreedingid"	INTEGER,
-	"id_animalid"	INTEGER NOT NULL,
-	"date_male_in"	TEXT NOT NULL,
-	"time_male_in"	TEXT NOT NULL,
-	"date_male_out"	TEXT,
-	"time_male_out"	TEXT,
-	"id_servicetypeid"	INTEGER NOT NULL,
-	"id_animalstoredsemenid"	INTEGER,
-	"created"	TEXT NOT NULL,
-	"modified"	TEXT NOT NULL,
-	PRIMARY KEY("id_animalmalebreedingid"),
-	FOREIGN KEY("id_animalid") REFERENCES "animal_table"("id_animalid"),
-	FOREIGN KEY("id_animalstoredsemenid") REFERENCES "animal_stored_semen_table"("id_animalstoredsemenid"),
-	FOREIGN KEY("id_servicetypeid") REFERENCES "service_type_table"("id_servicetypeid")
-);
+CREATE TABLE IF NOT EXISTS "animal_male_breeding_table" 
+	("id_animalmalebreedingid" INTEGER PRIMARY KEY
+	, "id_animalid" INTEGER NOT NULL
+	, "date_male_in" TEXT NOT NULL
+	, "time_male_in" TEXT NOT NULL
+	, "date_male_out" TEXT NOT NULL
+	, "time_male_out" TEXT NOT NULL
+	, "id_servicetypeid" INTEGER NOT NULL
+	, "id_animalstoredsemenid" INTEGER NOT NULL
+	, "created" TEXT NOT NULL
+	, "modified" TEXT NOT NULL
+	, FOREIGN KEY (id_animalid) REFERENCES animal_table(id_animalid)
+	, FOREIGN KEY (id_servicetypeid) REFERENCES service_type_table(id_servicetypeid)
+	, FOREIGN KEY (id_animalstoredsemenid) REFERENCES animal_stored_semen_table(id_animalstoredsemenid)
+	);
 CREATE TABLE IF NOT EXISTS "animal_note_table" 
 	("id_animalnoteid" INTEGER PRIMARY KEY
 	, "id_animalid" INTEGER NOT NULL 
@@ -358,6 +357,9 @@ CREATE TABLE IF NOT EXISTS "animal_ownership_history_table"
 	, FOREIGN KEY (sell_price_id_unitsid) REFERENCES units_table (id_unitsid)
 	);
 CREATE TABLE IF NOT EXISTS "animal_registration_table" 
+-- Note that unregistered animals will still have a record in this table so that the breeder can be identified. The id_registry_id_companyid for unregistered animals is the Unknown company.
+-- For unregistered animals the breeder is the owner of the dam at the time of birth. 
+-- Registries may use different rules for who is the breeder of any given animal. 
 	("id_animalregistrationid" INTEGER PRIMARY KEY
 	, "id_animalid" INTEGER NOT NULL 
 	, "animal_name" TEXT NOT NULL -- Names can vary with the registry so need to be here. It might be a duplicate of the name in the animal table. 
@@ -379,6 +381,8 @@ CREATE TABLE IF NOT EXISTS "animal_registration_table"
 	, FOREIGN KEY (id_breeder_id_companyid) REFERENCES company_table (id_companyid)
 	);
 CREATE TABLE IF NOT EXISTS "animal_sex_table" 
+-- To handle documenting castrations and spays because registries have different rules about 
+-- whether offspring can be registered via germplasm from neutered animals. 
 	("id_animalsexid" INTEGER PRIMARY KEY 
 	, "id_animalid" INTEGER NOT NULL 
 	, "id_sexid" INTEGER NOT NULL
@@ -451,40 +455,43 @@ CREATE TABLE IF NOT EXISTS "animal_stored_semen_table"
 	, FOREIGN KEY (owner_id_contactid) REFERENCES contact_table (id_contactid)
 	, FOREIGN KEY (owner_id_companyid) REFERENCES company_table (id_companyid)
 	);
-CREATE TABLE IF NOT EXISTS "animal_table" (
-	"id_animalid"	INTEGER,
-	"animal_name"	TEXT NOT NULL,
-	"id_sexid"	INTEGER NOT NULL,
-	"birth_date"	TEXT NOT NULL,
-	"birth_time"	TEXT NOT NULL,
-	"id_birthtypeid"	INTEGER NOT NULL,
-	"birth_weight"	REAL NOT NULL,
-	"birth_weight_id_unitsid"	INTEGER NOT NULL,
-	"birth_order"	INTEGER NOT NULL,
-	"rear_type"	INTEGER NOT NULL,
-	"weaned_date"	TEXT NOT NULL,
-	"death_date"	TEXT NOT NULL,
-	"id_deathreasonid"	INTEGER NOT NULL,
-	"sire_id"	INTEGER NOT NULL,
-	"dam_id"	INTEGER NOT NULL,
-	"foster_dam_id"	INTEGER NOT NULL,
-	"surrogate_dam_id"	INTEGER NOT NULL,
-	"hand_reared"	INTEGER NOT NULL,
-	"id_managementgroupid"	INTEGER NOT NULL,
-	"created"	TEXT NOT NULL,
-	"modified"	TEXT NOT NULL,
-	PRIMARY KEY("id_animalid"),
-	FOREIGN KEY("birth_weight_id_unitsid") REFERENCES "units_table"("id_unitsid"),
-	FOREIGN KEY("dam_id") REFERENCES "animal_table"("id_animalid"),
-	FOREIGN KEY("foster_dam_id") REFERENCES "animal_table"("id_animalid"),
-	FOREIGN KEY("id_birthtypeid") REFERENCES "birth_type_table"("id_birthtypeid"),
-	FOREIGN KEY("id_deathreasonid") REFERENCES "death_reason_table"("id_deathreasonid"),
-	FOREIGN KEY("id_managementgroupid") REFERENCES "management_group_table"("id_managementgroupid"),
-	FOREIGN KEY("id_sexid") REFERENCES "sex_table"("id_sexid"),
-	FOREIGN KEY("rear_type") REFERENCES "birth_type_table"("id_birthtypeid"),
-	FOREIGN KEY("sire_id") REFERENCES "animal_table"("id_animalid"),
-	FOREIGN KEY("surrogate_dam_id") REFERENCES "animal_table"("id_animalid")
-);
+CREATE TABLE IF NOT EXISTS "animal_table" 
+--	The sire_id and dam_id are pointers into this table
+	("id_animalid" INTEGER PRIMARY KEY
+	, "animal_name" TEXT NOT NULL -- This name is the call or farm name. Registered animals may have different registered names for each registry they are in. 
+	-- This is the name field that can be queried to locate animal records on the farm mobile app. 
+	-- Other registered names may be searchable in the desktop but cannot be searched on the mobile app. 
+	, "id_sexid" INTEGER NOT NULL -- The current sex of the animal. This will change if the animal is spayed or castrated. 
+	, "birth_date" TEXT NOT NULL
+	, "birth_time" TEXT NOT NULL
+	, "id_birthtypeid" INTEGER NOT NULL -- single twin etc. Unknown is 42
+	, "birth_weight" REAL NOT NULL
+	, "birth_weight_id_unitsid" INTEGER NOT NULL
+	, "birth_order" INTEGER NOT NULL 
+	, "rear_type" INTEGER NOT NULL
+	, "weaned_date" TEXT NOT NULL
+	, "death_date" TEXT NOT NULL DEFAULT ""
+	, "id_deathreasonid" INTEGER NOT NULL
+	, "sire_id" INTEGER NOT NULL -- genetic sire
+	, "dam_id" INTEGER NOT NULL -- genetic dam
+	, "foster_dam_id" INTEGER NOT NULL -- after birth dam that raised the animal
+	, "surrogate_dam_id" INTEGER NOT NULL --embryo transfer recipient dam
+	, "hand_reared" INTEGER NOT NULL -- Boolean TRUE = 1 if the animal was hand reared
+	, "id_managementgroupid" INTEGER NOT NULL
+	, "alert" TEXT NOT NULL
+	, "created" TEXT NOT NULL
+	, "modified" TEXT NOT NULL
+	, FOREIGN KEY (id_sexid) REFERENCES sex_table(id_sexid)
+	, FOREIGN KEY (id_birthtypeid) REFERENCES birth_type_table (id_birthtypeid)
+	, FOREIGN KEY (birth_weight_id_unitsid) REFERENCES units_table (id_unitsid)
+	, FOREIGN KEY (rear_type) REFERENCES birth_type_table (id_birthtypeid)
+	, FOREIGN KEY (id_deathreasonid) REFERENCES death_reason_table (id_deathreasonid)
+	, FOREIGN KEY (sire_id) REFERENCES animal_table (id_animalid)
+	, FOREIGN KEY (dam_id) REFERENCES animal_table (id_animalid)
+	, FOREIGN KEY (foster_dam_id) REFERENCES animal_table (id_animalid)
+	, FOREIGN KEY (surrogate_dam_id) REFERENCES animal_table (id_animalid)
+	, FOREIGN KEY (id_managementgroupid) REFERENCES management_group_table (id_managementgroupid)
+	);
 CREATE TABLE IF NOT EXISTS "animal_tissue_sample_taken_table"
 	( "id_animaltissuesampletakenid" INTEGER PRIMARY KEY
 	, "id_animalid" INTEGER NOT NULL 
@@ -518,6 +525,10 @@ CREATE TABLE IF NOT EXISTS "animal_tissue_test_request_table"
 	, FOREIGN KEY (id_tissue_test_results_id_animalexternalfileid) REFERENCES animal_external_file_table (id_animalexternalfileid)
 	);
 CREATE TABLE IF NOT EXISTS "animaltrakker_default_settings_table" 
+--	Most of these are pointers into the referenced table
+--  All the color fields are pointers into the id_color_table
+--	 All the location fields are pointers into the id_location_table
+--  All the contact fields are pointers into the contact_table
 	("id_animaltrakkerdefaultsettingsid" INTEGER PRIMARY KEY
 	, "default_settings_name" TEXT NOT NULL
 	, "owner_id_contactid" INTEGER NOT NULL
@@ -1081,7 +1092,7 @@ CREATE TABLE IF NOT EXISTS "flock_prefix_table"
 	("id_flockprefixid" INTEGER PRIMARY KEY
 	, "flock_prefix" TEXT NOT NULL 
 	, "id_prefixowner_id_contactid" TEXT NOT NULL
-	, "id_prefixowner_id_companyid" INTEGER NOT NULL -- FOREIGN Key for the table above
+	, "id_prefixowner_id_companyid" INTEGER NOT NULL 
 	, "id_registry_id_companyid" INTEGER NOT NULL
 	, "created" TEXT NOT NULL
 	, "modified" TEXT NOT NULL
