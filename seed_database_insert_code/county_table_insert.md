@@ -53,7 +53,7 @@ INSERT INTO county_table(id_countyid,county_name,county_abbrev,id_stateid,county
 INSERT INTO county_table(id_countyid,county_name,county_abbrev,id_stateid,county_name_display_order, created, modified) VALUES (39,'Logan','LO',6,39, '2023-09-17 10:26:51', '2023-09-17 10:26:51');
 INSERT INTO county_table(id_countyid,county_name,county_abbrev,id_stateid,county_name_display_order, created, modified) VALUES (40,'Mesa','ME',6,40, '2023-09-17 10:26:51', '2023-09-17 10:26:51');
 INSERT INTO county_table(id_countyid,county_name,county_abbrev,id_stateid,county_name_display_order, created, modified) VALUES (41,'Mineral','MN',6,41, '2023-09-17 10:26:51', '2023-09-17 10:26:51');
-INSERT INTO county_table(id_countyid,county_name,county_abbrev,id_stateid,county_name_display_order, created, modified) VALUES (42,'Moffat','MO',6,42, '2023-09-17 10:26:51', '2023-09-17 10:26:51');
+INSERT INTO county_table(id_countyid,county_name,county_abbrev,id_stateid,county_name_display_order, created, modified) VALUES (42,'Moffat','MF',6,42, '2023-09-17 10:26:51', '2023-09-17 10:26:51');
 INSERT INTO county_table(id_countyid,county_name,county_abbrev,id_stateid,county_name_display_order, created, modified) VALUES(43,'Montezuma','MZ',6,43, '2023-09-17 10:26:51', '2023-09-17 10:26:51');
 INSERT INTO county_table(id_countyid,county_name,county_abbrev,id_stateid,county_name_display_order, created, modified) VALUES(44,'Montrose','MO',6,44, '2023-09-17 10:26:51', '2023-09-17 10:26:51');
 INSERT INTO county_table(id_countyid,county_name,county_abbrev,id_stateid,county_name_display_order, created, modified) VALUES(45,'Morgan','MR',6,45, '2023-09-17 10:26:51', '2023-09-17 10:26:51');
