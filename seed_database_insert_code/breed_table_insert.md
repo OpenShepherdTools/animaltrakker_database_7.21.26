@@ -226,7 +226,7 @@ INSERT INTO breed_table(id_breedid,breed_name,breed_abbrev,breed_display_order,i
 INSERT INTO breed_table(id_breedid,breed_name,breed_abbrev,breed_display_order,id_speciesid,created,modified) VALUES (214,'Pinto','PN',60,4,'2023-02-26 16:36:39','2023-02-26 16:36:39');
 INSERT INTO breed_table(id_breedid,breed_name,breed_abbrev,breed_display_order,id_speciesid,created,modified) VALUES (215,'Polish Warmblood','PW',61,4,'2023-02-26 16:36:39','2023-02-26 16:36:39');
 INSERT INTO breed_table(id_breedid,breed_name,breed_abbrev,breed_display_order,id_speciesid,created,modified) VALUES (216,'Pony','PO',62,4,'2023-02-26 16:36:39','2023-02-26 16:36:39');
-INSERT INTO breed_table(id_breedid,breed_name,breed_abbrev,breed_display_order,id_speciesid,created,modified) VALUES (217,'Pony of the Americas','PAI',63,4,'2023-02-26 16:36:39','2023-02-26 16:36:39');
+INSERT INTO breed_table(id_breedid,breed_name,breed_abbrev,breed_display_order,id_speciesid,created,modified) VALUES (217,'Pony of the Americas','POA',63,4,'2023-02-26 16:36:39','2023-02-26 16:36:39');
 INSERT INTO breed_table(id_breedid,breed_name,breed_abbrev,breed_display_order,id_speciesid,created,modified) VALUES (218,'Quarter Horse','QH',64,4,'2023-02-26 16:36:39','2023-02-26 16:36:39');
 INSERT INTO breed_table(id_breedid,breed_name,breed_abbrev,breed_display_order,id_speciesid,created,modified) VALUES (219,'Quarter Pony','QHP',65,4,'2023-02-26 16:36:39','2023-02-26 16:36:39');
 INSERT INTO breed_table(id_breedid,breed_name,breed_abbrev,breed_display_order,id_speciesid,created,modified) VALUES (220,'Racking Horse','RAK',66,4,'2023-02-26 16:36:39','2023-02-26 16:36:39');

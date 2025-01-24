@@ -9,6 +9,7 @@ tags:
 
 #  [[animaltrakker_database_schema]]
 ```SQL
+-- Version 4 x
 BEGIN TRANSACTION;
 CREATE TABLE IF NOT EXISTS "alert_type_table"
 	("id_alerttypeid" INTEGER PRIMARY KEY

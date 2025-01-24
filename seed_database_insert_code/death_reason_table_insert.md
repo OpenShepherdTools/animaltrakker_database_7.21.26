@@ -7,7 +7,7 @@ tags:
 - 
 ---
 
-#  [[death_reason_table]]
+#  [[death_reason_table_insert]]
 
 
 ```SQL
