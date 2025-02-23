@@ -993,7 +993,7 @@ CREATE TABLE "contact_veterinarian_license_table"
 	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
 	, FOREIGN KEY (id_contactid) REFERENCES contact_table (id_contactid)	
 	, FOREIGN KEY (id_contactveterinarianlicensetypeid) REFERENCES contact_veterinarian_license_type_table (id_contactveterinarianlicensetypeid)	
-	, FOREIGN KEY (vet_license_state) REFERENCES state_table (id_contactstateid)
+	, FOREIGN KEY (vet_license_state) REFERENCES state_table (id_stateid)
 	);
 	
 CREATE TABLE "contact_veterinarian_license_type_table" 
@@ -1652,7 +1652,7 @@ CREATE TABLE "registry_membership_type_table"
 	, "membership_type_display_order" INTEGER NOT NULL
 	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
 	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
-	, FOREIGN KEY (registry_id_companyid) REFERENCES company_table (registry_id_companyid)
+	, FOREIGN KEY (registry_id_companyid) REFERENCES company_table (id_companyid)
 	, UNIQUE(registry_id_companyid, membership_type)
 	, UNIQUE(registry_id_companyid, membership_type_abbrev)
 	);
