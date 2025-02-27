@@ -2185,8 +2185,8 @@ INSERT INTO alert_type_table (id_alerttypeid, alert_type_name, alert_type_defini
       "enum": ["meat","milk"]
     },
     "drugId": {
-      "type": "integer",
-      "description": "ID of the drug that was applied."
+      "type": "string",
+      "description": "UUID of the drug that was applied."
     },
     "drugName": {
       "type": "string",
@@ -2197,8 +2197,8 @@ INSERT INTO alert_type_table (id_alerttypeid, alert_type_name, alert_type_defini
       "description": "The lot from which the drug that was applied was taken."
     },
     "withdrawalUnitsId": {
-      "type": "integer",
-      "description": "ID of the temporal units of the withdrawal period."
+      "type": "string",
+      "description": "UUID of the temporal units of the withdrawal period."
     },
     "withdrawalDate": {
       "type": "string",
@@ -2212,12 +2212,12 @@ INSERT INTO alert_type_table (id_alerttypeid, alert_type_name, alert_type_defini
   "type": "object",
   "properties": {
     "animalEvaluationId": {
-      "type": "integer",
-      "description": "ID of the results of an evaluation performed on an animal."
+      "type": "string",
+      "description": "UUID of the results of an evaluation performed on an animal."
     },
     "evaluationId": {
-      "type": "integer",
-      "description": "ID of the evaluation that was performed on the animal."
+      "type": "string",
+      "description": "UUID of the evaluation that was performed on the animal."
     },
     "evaluationName": {
       "type": "string",
@@ -2229,12 +2229,12 @@ INSERT INTO alert_type_table (id_alerttypeid, alert_type_name, alert_type_defini
         "type": "object",
         "properties": {
           "id": {
-            "type": "integer",
-            "description": "ID of the evaluation trait."
+            "type": "string",
+            "description": "UUID of the evaluation trait."
           },
           "typeId": {
-            "type": "integer",
-            "description": "ID of the type of evaluation trait."
+            "type": "string",
+            "description": "UUID of the type of evaluation trait."
           },
           "name": {
             "type": "string",
