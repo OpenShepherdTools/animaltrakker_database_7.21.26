@@ -36,13 +36,13 @@ CREATE TABLE "animal_at_stud_table"
 	("id_animalatstudid" TEXT PRIMARY KEY
 	, "id_animalid" TEXT NOT NULL 
 	, "live_cover" INTEGER  NOT NULL CHECK (live_cover = 0 OR live_cover = 1) -- Boolean 1 = TRUE indicates available live cover
-	, "live_cover_price" REAL CHECK (live_cover_price IS NULL OR live_cover_price > 0.0)
+	, "live_cover_price" REAL CHECK (live_cover_price IS NULL OR live_cover_price >= 0.0)
 	, "live_cover_price_units" TEXT 
 	, "fresh_cooled_semen" INTEGER  NOT NULL CHECK (fresh_cooled_semen = 0 OR fresh_cooled_semen = 1) -- Boolean 1 = TRUE indicates available live cover
-	, "fresh_cooled_semen_price" REAL CHECK (fresh_cooled_semen_price IS NULL OR fresh_cooled_semen_price > 0.0)
+	, "fresh_cooled_semen_price" REAL CHECK (fresh_cooled_semen_price IS NULL OR fresh_cooled_semen_price >= 0.0)
 	, "fresh_cooled_semen_price_units" TEXT 
 	, "frozen_semen" INTEGER NOT NULL CHECK (frozen_semen = 0 OR frozen_semen = 1) -- Boolean 1 = TRUE indicates frozen semen available
-	, "frozen_semen_price" REAL CHECK (frozen_semen_price IS NULL OR frozen_semen_price > 0.0)
+	, "frozen_semen_price" REAL CHECK (frozen_semen_price IS NULL OR frozen_semen_price >= 0.0)
 	, "frozen_semen_price_units" TEXT
 	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
 	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
