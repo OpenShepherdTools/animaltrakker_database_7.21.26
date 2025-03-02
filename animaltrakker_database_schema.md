@@ -556,11 +556,11 @@ CREATE TABLE "animal_table"
 	, "sex_change_date" TEXT CHECK (sex_change_date IS DATE (sex_change_date))
 	, "birth_date" TEXT CHECK (birth_date IS DATE (birth_date)) -- NULL is an Unknown birthdate. If only a year is given we make it 1 January. If a year and month we make it the first of that month so that all dates are considered dates.
 	, "birth_time" TEXT CHECK (birth_time IS TIME (birth_time))
-	, "id_birthtypeid" TEXT NOT NULL DEFAULT "ba5e9edd-e24a-482a-b629-b496ba1789d7" -- Set to unknown as a default
+	, "id_birthtypeid" TEXT NOT NULL DEFAULT "7585ea2e-dcdf-41cb-94c1-4d133d624c1e" -- Set to unknown as a default
 	, "birth_weight" REAL CHECK (birth_weight IS NULL OR birth_weight > 0.0)
 	, "birth_weight_id_unitsid" TEXT
 	, "birth_order" INTEGER CHECK (birth_order IS NULL OR birth_order > 0)
-	, "rear_type" INTEGER
+	, "rear_type" TEXT
 	, "weaned_date" TEXT CHECK (weaned_date IS DATE (weaned_date))
 	, "death_date" TEXT CHECK (death_date IS DATE (death_date))
 	, "id_deathreasonid" TEXT 
