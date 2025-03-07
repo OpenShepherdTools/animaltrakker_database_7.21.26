@@ -334,7 +334,7 @@ CREATE TABLE "animal_id_info_table"
 	, FOREIGN KEY (id_male_id_idcolorid) REFERENCES id_color_table(id_idcolorid)
 	, FOREIGN KEY (id_female_id_idcolorid) REFERENCES id_color_table(id_idcolorid)
 	, FOREIGN KEY (id_idlocationid) REFERENCES id_location_table(id_idlocationid)
-	, FOREIGN KEY (id_scrapieflockid) REFERENCES scrapie_flock_table(id_scrapieflockid)
+	, FOREIGN KEY (id_scrapieflockid) REFERENCES scrapie_flock_number_table(id_scrapieflocknumberid)
 	, FOREIGN KEY (id_idremovereasonid) REFERENCES id_remove_reason_table(id_idremovereasonid)
 	, CHECK ((id_date_off IS NULL AND id_time_off IS NULL) OR (id_date_off IS NOT NULL AND id_time_off IS NOT NULL))
 	);
