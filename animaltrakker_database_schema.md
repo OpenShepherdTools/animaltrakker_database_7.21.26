@@ -686,8 +686,8 @@ CREATE TABLE "animaltrakker_default_settings_table"
 	, "tattoo_location" TEXT
 	, "freeze_brand_location" TEXT
 	, "id_idremovereasonid" TEXT NOT NULL	
-	, "id_tissuesampletypeid" TEXT NOT NULL	
-	, "id_tissuetestid" TEXT NOT NULL	
+	, "id_tissuesampletypeid" TEXT
+	, "id_tissuetestid" TEXT
 	, "id_tissuesamplecontainertypeid" TEXT NOT NULL	
 	, "birth_type" TEXT NOT NULL
 	, "rear_type" INTEGER
