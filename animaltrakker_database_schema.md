@@ -647,39 +647,39 @@ CREATE TABLE "animaltrakker_default_settings_table"
 	, "id_idtypeid_primary" TEXT NOT NULL 
 	, "id_idtypeid_secondary" TEXT
 	, "id_idtypeid_tertiary" TEXT
-	, "id_eid_tag_male_color_female_color_same" INTEGER CHECK (id_eid_tag_male_color_female_color_same = 0 OR id_eid_tag_male_color_female_color_same = 1) -- Boolean 1 = true
+	, "id_eid_tag_male_color_female_color_same" INTEGER NOT NULL CHECK (id_eid_tag_male_color_female_color_same = 0 OR id_eid_tag_male_color_female_color_same = 1) -- Boolean 1 = true
 	, "eid_tag_color_male" TEXT
 	, "eid_tag_color_female" TEXT
 	, "eid_tag_location" TEXT
-	, "id_farm_tag_male_color_female_color_same" INTEGER CHECK (id_farm_tag_male_color_female_color_same = 0 OR id_farm_tag_male_color_female_color_same = 1) -- Boolean 1 = true
-	, "farm_tag_based_on_eid_tag" INTEGER CHECK (farm_tag_based_on_eid_tag = 0 OR farm_tag_based_on_eid_tag = 1) -- Boolean 1 = true
+	, "id_farm_tag_male_color_female_color_same" INTEGER NOT NULL CHECK (id_farm_tag_male_color_female_color_same = 0 OR id_farm_tag_male_color_female_color_same = 1) -- Boolean 1 = true
+	, "farm_tag_based_on_eid_tag" INTEGER NOT NULL CHECK (farm_tag_based_on_eid_tag = 0 OR farm_tag_based_on_eid_tag = 1) -- Boolean 1 = true
 	, "farm_tag_number_digits_from_eid" INTEGER
 	, "farm_tag_color_male" TEXT
 	, "farm_tag_color_female" TEXT
 	, "farm_tag_location" TEXT
-	, "id_fed_tag_male_color_female_color_same" INTEGER CHECK (id_fed_tag_male_color_female_color_same = 0 OR id_fed_tag_male_color_female_color_same = 1) -- Boolean 1 = true
+	, "id_fed_tag_male_color_female_color_same" INTEGER NOT NULL CHECK (id_fed_tag_male_color_female_color_same = 0 OR id_fed_tag_male_color_female_color_same = 1) -- Boolean 1 = true
 	, "fed_tag_color_male" TEXT
 	, "fed_tag_color_female" TEXT
 	, "fed_tag_location" TEXT
-	, "id_nues_tag_male_color_female_color_same" INTEGER CHECK (id_nues_tag_male_color_female_color_same = 0 OR id_nues_tag_male_color_female_color_same = 1) -- Boolean 1 = true
+	, "id_nues_tag_male_color_female_color_same" INTEGER NOT NULL CHECK (id_nues_tag_male_color_female_color_same = 0 OR id_nues_tag_male_color_female_color_same = 1) -- Boolean 1 = true
 	, "nues_tag_color_male" TEXT
 	, "nues_tag_color_female" TEXT
 	, "nues_tag_location" TEXT
-	, "id_trich_tag_male_color_female_color_same" INTEGER CHECK (id_trich_tag_male_color_female_color_same = 0 OR id_trich_tag_male_color_female_color_same = 1) -- Boolean 1 = true
+	, "id_trich_tag_male_color_female_color_same" INTEGER NOT NULL CHECK (id_trich_tag_male_color_female_color_same = 0 OR id_trich_tag_male_color_female_color_same = 1) -- Boolean 1 = true
 	, "trich_tag_color_male" TEXT
 	, "trich_tag_color_female" TEXT
 	, "trich_tag_location" TEXT
-	, "trich_tag_auto_increment" INTEGER CHECK (trich_tag_auto_increment = 0 OR trich_tag_auto_increment = 1) -- Boolean 1 = true
+	, "trich_tag_auto_increment" INTEGER NOT NULL CHECK (trich_tag_auto_increment = 0 OR trich_tag_auto_increment = 1) -- Boolean 1 = true
 	, "trich_tag_next_tag_number" INTEGER 
-	, "id_bangs_tag_male_color_female_color_same" TEXT CHECK (id_bangs_tag_male_color_female_color_same = 0 OR id_bangs_tag_male_color_female_color_same = 1) -- Boolean 1 = true
+	, "id_bangs_tag_male_color_female_color_same" TEXT NOT NULL CHECK (id_bangs_tag_male_color_female_color_same = 0 OR id_bangs_tag_male_color_female_color_same = 1) -- Boolean 1 = true
 	, "bangs_tag_color_male" TEXT
 	, "bangs_tag_color_female" TEXT
 	, "bangs_tag_location" TEXT
-	, "id_sale_order_tag_male_color_female_color_same" INTEGER CHECK (id_sale_order_tag_male_color_female_color_same = 0 OR id_sale_order_tag_male_color_female_color_same = 1) -- Boolean 1 = true
+	, "id_sale_order_tag_male_color_female_color_same" INTEGER NOT NULL CHECK (id_sale_order_tag_male_color_female_color_same = 0 OR id_sale_order_tag_male_color_female_color_same = 1) -- Boolean 1 = true
 	, "sale_order_tag_color_male" TEXT
 	, "sale_order_tag_color_female" TEXT
 	, "sale_order_tag_location" TEXT
-	, "use_paint_marks" INTEGER CHECK (use_paint_marks = 0 OR use_paint_marks = 1) -- Boolean 1 = true
+	, "use_paint_marks" INTEGER NOT NULL CHECK (use_paint_marks = 0 OR use_paint_marks = 1) -- Boolean 1 = true
 	, "paint_mark_color" TEXT
 	, "paint_mark_location" TEXT
 	, "tattoo_color" TEXT
@@ -764,14 +764,15 @@ CREATE TABLE "animaltrakker_default_settings_table"
 	, CHECK ((vet_id_contactid IS NULL AND vet_id_premiseid IS NULL) OR (vet_id_contactid IS NOT NULL AND vet_id_premiseid IS NOT NULL))
 	, CHECK ((lab_id_companyid IS NULL AND lab_id_premiseid IS NULL) OR (lab_id_companyid IS NOT NULL AND lab_id_premiseid IS NOT NULL))
 	, CHECK ((id_registry_id_companyid IS NULL AND registry_id_premiseid IS NULL) OR (id_registry_id_companyid IS NOT NULL AND registry_id_premiseid IS NOT NULL))
-		, CHECK ((farm_tag_based_on_eid_tag IS NULL AND farm_tag_number_digits_from_eid IS NULL) OR (farm_tag_based_on_eid_tag IS NOT NULL AND (farm_tag_number_digits_from_eid IS NOT NULL AND farm_tag_number_digits_from_eid >= 1)))
-		, CHECK (id_eid_tag_male_color_female_color_same = 0  OR eid_tag_color_male = eid_tag_color_female)
-		, CHECK (id_farm_tag_male_color_female_color_same = 0  OR farm_tag_color_male = farm_tag_color_female)
-		, CHECK (id_fed_tag_male_color_female_color_same = 0  OR fed_tag_color_male = fed_tag_color_female)
-		, CHECK (id_nues_tag_male_color_female_color_same = 0  OR nues_tag_color_male = nues_tag_color_female)
-		, CHECK (id_trich_tag_male_color_female_color_same = 0  OR trich_tag_color_male = trich_tag_color_female)
-		, CHECK (id_bangs_tag_male_color_female_color_same = 0  OR bangs_tag_color_male = bangs_tag_color_female)
-		, CHECK (id_sale_order_tag_male_color_female_color_same = 0  OR sale_order_tag_color_male = sale_order_tag_color_female)
+	, CHECK ((farm_tag_based_on_eid_tag = 0 AND farm_tag_number_digits_from_eid IS NULL) OR (farm_tag_based_on_eid_tag = 1 AND 0 < farm_tag_number_digits_from_eid))
+	, CHECK (trich_tag_auto_increment = 0 OR (trich_tag_auto_increment = 1 AND trich_tag_next_tag_number IS NOT NULL))
+	, CHECK (id_eid_tag_male_color_female_color_same = 0  OR eid_tag_color_male = eid_tag_color_female)
+	, CHECK (id_farm_tag_male_color_female_color_same = 0  OR farm_tag_color_male = farm_tag_color_female)
+	, CHECK (id_fed_tag_male_color_female_color_same = 0  OR fed_tag_color_male = fed_tag_color_female)
+	, CHECK (id_nues_tag_male_color_female_color_same = 0  OR nues_tag_color_male = nues_tag_color_female)
+	, CHECK (id_trich_tag_male_color_female_color_same = 0  OR trich_tag_color_male = trich_tag_color_female)
+	, CHECK (id_bangs_tag_male_color_female_color_same = 0  OR bangs_tag_color_male = bangs_tag_color_female)
+	, CHECK (id_sale_order_tag_male_color_female_color_same = 0  OR sale_order_tag_color_male = sale_order_tag_color_female)
 	);
 	
 CREATE TABLE "animaltrakker_metadata_table"
@@ -2277,7 +2278,7 @@ INSERT INTO animal_table (id_animalid, animal_name, id_sexid, sex_change_date, b
 INSERT INTO animal_table (id_animalid, animal_name, id_sexid, sex_change_date, birth_date, birth_time, id_birthtypeid, birth_weight, birth_weight_id_unitsid, birth_order, rear_type, weaned_date, death_date, id_deathreasonid, sire_id, dam_id, foster_dam_id, surrogate_dam_id, hand_reared, id_managementgroupid, created, modified) VALUES ('78d28f7d-a22e-46fc-bba3-c96043d250c5', 'Unknown-Pig Boar', '8ff2b1e9-82a4-4a5d-b005-2e2ea406e22d',NULL,NULL,NULL, '7585ea2e-dcdf-41cb-94c1-4d133d624c1e',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL, '0',NULL, '2024-05-14 10:09:13', '2024-05-14 10:09:13');
 INSERT INTO animal_table (id_animalid, animal_name, id_sexid, sex_change_date, birth_date, birth_time, id_birthtypeid, birth_weight, birth_weight_id_unitsid, birth_order, rear_type, weaned_date, death_date, id_deathreasonid, sire_id, dam_id, foster_dam_id, surrogate_dam_id, hand_reared, id_managementgroupid, created, modified) VALUES ('87923aac-7259-435c-8e96-c8dced8483b7', 'Unknown-Pig Sow', '24f10675-75e5-45da-83c9-37b72656c67a',NULL,NULL,NULL, '7585ea2e-dcdf-41cb-94c1-4d133d624c1e',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL, '0',NULL, '2024-05-14 10:09:13', '2024-05-14 10:09:13');
 
-INSERT INTO animaltrakker_default_settings_table (id_animaltrakkerdefaultsettingsid, default_settings_name, owner_id_contactid, owner_id_companyid, owner_id_premiseid, breeder_id_contactid, breeder_id_companyid, breeder_id_premiseid, vet_id_contactid, vet_id_premiseid, lab_id_companyid, lab_id_premiseid, id_registry_id_companyid, registry_id_premiseid, id_stateid, id_countyid, id_flockprefixid, id_breedid, id_sexid, id_idtypeid_primary, id_idtypeid_secondary, id_idtypeid_tertiary, id_eid_tag_male_color_female_color_same, eid_tag_color_male, eid_tag_color_female, eid_tag_location, id_farm_tag_male_color_female_color_same, farm_tag_based_on_eid_tag, farm_tag_number_digits_from_eid, farm_tag_color_male, farm_tag_color_female, farm_tag_location, id_fed_tag_male_color_female_color_same, fed_tag_color_male, fed_tag_color_female, fed_tag_location, id_nues_tag_male_color_female_color_same, nues_tag_color_male, nues_tag_color_female, nues_tag_location, id_trich_tag_male_color_female_color_same, trich_tag_color_male, trich_tag_color_female, trich_tag_location, trich_tag_auto_increment, trich_tag_next_tag_number, id_bangs_tag_male_color_female_color_same, bangs_tag_color_male, bangs_tag_color_female, bangs_tag_location, id_sale_order_tag_male_color_female_color_same, sale_order_tag_color_male, sale_order_tag_color_female, sale_order_tag_location, use_paint_marks, paint_mark_color, paint_mark_location, tattoo_color, tattoo_location, freeze_brand_location, id_idremovereasonid, id_tissuesampletypeid, id_tissuetestid, id_tissuesamplecontainertypeid, birth_type, rear_type, minimum_birth_weight, maximum_birth_weight, birth_weight_id_unitsid, weight_id_unitsid, sale_price_id_unitsid, death_reason_id_contactid, death_reason_id_companyid, id_deathreasonid, id_transferreasonid, created, modified) VALUES ('29753af4-2b46-49b3-854c-4644d8919db6', 'Standard Settings', NULL, 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', '06a2f695-5c34-41d3-b20c-49386749119b', NULL, 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', '4a04fcfe-889f-4cd9-8abe-bdd59807ad07', '7b8bfd81-3021-401a-a174-9ec109a36e2e', '4a04fcfe-889f-4cd9-8abe-bdd59807ad07', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', '4a04fcfe-889f-4cd9-8abe-bdd59807ad07', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', '4a04fcfe-889f-4cd9-8abe-bdd59807ad07', '3f432960-e734-4f4e-8fe5-382383233aa2', NULL, NULL, '62e70bd7-13b2-4cd4-b155-aa8b13b96c15', 'ef27e059-b9db-4fe5-8017-8b1e10acf59f', '50f1c64f-e56e-420e-8150-9347fe51c0c1', '6af3845e-0abc-4afa-bcb4-4eea96f2ecc2', NULL, 1, '709c3963-bbe6-4524-bc9d-a0fc3b754e68', '709c3963-bbe6-4524-bc9d-a0fc3b754e68', '107da4a3-fec3-4ba3-97ae-898b387bfc7f', 1, 1, 5, 'd7228b86-cb15-4e16-bec7-5ee956de9641', 'd7228b86-cb15-4e16-bec7-5ee956de9641', '7969cccf-0c6f-49ab-ba1d-9a9b7f2012b1', 1, '8b382ec8-863f-4888-a8fe-c3abbd9f214f', '8b382ec8-863f-4888-a8fe-c3abbd9f214f', '7969cccf-0c6f-49ab-ba1d-9a9b7f2012b1', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '1', 'd7228b86-cb15-4e16-bec7-5ee956de9641', 'd7228b86-cb15-4e16-bec7-5ee956de9641', '7969cccf-0c6f-49ab-ba1d-9a9b7f2012b1', NULL, NULL, NULL, NULL, 1, 'd7228b86-cb15-4e16-bec7-5ee956de9641', '2e4170b9-eacc-433c-bb58-897db91051cc', NULL, NULL, NULL, 'be98c69d-e7c5-4b0b-b2c3-d2bed29a9362', 'ae1e540e-4b62-4a15-9e9b-d1ff1bdf6675', 'c83904b7-fcbb-4437-9a16-14a78bbd61f5', 'cd94c4de-0bf6-4577-8908-00f5ed66cc47', '867bb971-68ae-4539-9b02-b27a22815305', NULL, 0.0, 15.0, 'fe4678ef-c2a0-470e-950b-b25088867ed6', 'fe4678ef-c2a0-470e-950b-b25088867ed6', '9b023940-1cc1-455a-996e-166700750650', NULL, 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'da1178b9-e4b9-4b25-8578-987aa5a8ecd2', '2d3e0aed-84c9-48e8-b11f-00fad83288c6', '2024-05-07 10:48:49', '2024-05-07 10:48:49');
+INSERT INTO animaltrakker_default_settings_table (id_animaltrakkerdefaultsettingsid, default_settings_name, owner_id_contactid, owner_id_companyid, owner_id_premiseid, breeder_id_contactid, breeder_id_companyid, breeder_id_premiseid, vet_id_contactid, vet_id_premiseid, lab_id_companyid, lab_id_premiseid, id_registry_id_companyid, registry_id_premiseid, id_stateid, id_countyid, id_flockprefixid, id_breedid, id_sexid, id_idtypeid_primary, id_idtypeid_secondary, id_idtypeid_tertiary, id_eid_tag_male_color_female_color_same, eid_tag_color_male, eid_tag_color_female, eid_tag_location, id_farm_tag_male_color_female_color_same, farm_tag_based_on_eid_tag, farm_tag_number_digits_from_eid, farm_tag_color_male, farm_tag_color_female, farm_tag_location, id_fed_tag_male_color_female_color_same, fed_tag_color_male, fed_tag_color_female, fed_tag_location, id_nues_tag_male_color_female_color_same, nues_tag_color_male, nues_tag_color_female, nues_tag_location, id_trich_tag_male_color_female_color_same, trich_tag_color_male, trich_tag_color_female, trich_tag_location, trich_tag_auto_increment, trich_tag_next_tag_number, id_bangs_tag_male_color_female_color_same, bangs_tag_color_male, bangs_tag_color_female, bangs_tag_location, id_sale_order_tag_male_color_female_color_same, sale_order_tag_color_male, sale_order_tag_color_female, sale_order_tag_location, use_paint_marks, paint_mark_color, paint_mark_location, tattoo_color, tattoo_location, freeze_brand_location, id_idremovereasonid, id_tissuesampletypeid, id_tissuetestid, id_tissuesamplecontainertypeid, birth_type, rear_type, minimum_birth_weight, maximum_birth_weight, birth_weight_id_unitsid, weight_id_unitsid, sale_price_id_unitsid, death_reason_id_contactid, death_reason_id_companyid, id_deathreasonid, id_transferreasonid, created, modified) VALUES ('29753af4-2b46-49b3-854c-4644d8919db6', 'Standard Settings', NULL, 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', '06a2f695-5c34-41d3-b20c-49386749119b', NULL, 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', '4a04fcfe-889f-4cd9-8abe-bdd59807ad07', '7b8bfd81-3021-401a-a174-9ec109a36e2e', '4a04fcfe-889f-4cd9-8abe-bdd59807ad07', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', '4a04fcfe-889f-4cd9-8abe-bdd59807ad07', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', '4a04fcfe-889f-4cd9-8abe-bdd59807ad07', '3f432960-e734-4f4e-8fe5-382383233aa2', NULL, NULL, '62e70bd7-13b2-4cd4-b155-aa8b13b96c15', 'ef27e059-b9db-4fe5-8017-8b1e10acf59f', '50f1c64f-e56e-420e-8150-9347fe51c0c1', '6af3845e-0abc-4afa-bcb4-4eea96f2ecc2', NULL, 1, '709c3963-bbe6-4524-bc9d-a0fc3b754e68', '709c3963-bbe6-4524-bc9d-a0fc3b754e68', '107da4a3-fec3-4ba3-97ae-898b387bfc7f', 1, 1, 5, 'd7228b86-cb15-4e16-bec7-5ee956de9641', 'd7228b86-cb15-4e16-bec7-5ee956de9641', '7969cccf-0c6f-49ab-ba1d-9a9b7f2012b1', 1, '8b382ec8-863f-4888-a8fe-c3abbd9f214f', '8b382ec8-863f-4888-a8fe-c3abbd9f214f', '7969cccf-0c6f-49ab-ba1d-9a9b7f2012b1', 0, NULL, NULL, NULL, 0, NULL, NULL, NULL, 0, NULL, 1,'d7228b86-cb15-4e16-bec7-5ee956de9641', 'd7228b86-cb15-4e16-bec7-5ee956de9641', '7969cccf-0c6f-49ab-ba1d-9a9b7f2012b1', 0,NULL, NULL, NULL, 1,'d7228b86-cb15-4e16-bec7-5ee956de9641', '2e4170b9-eacc-433c-bb58-897db91051cc', NULL, NULL, NULL, 'be98c69d-e7c5-4b0b-b2c3-d2bed29a9362', 'ae1e540e-4b62-4a15-9e9b-d1ff1bdf6675', 'c83904b7-fcbb-4437-9a16-14a78bbd61f5', 'cd94c4de-0bf6-4577-8908-00f5ed66cc47', '867bb971-68ae-4539-9b02-b27a22815305', NULL, 0.0, 15.0, 'fe4678ef-c2a0-470e-950b-b25088867ed6', 'fe4678ef-c2a0-470e-950b-b25088867ed6', '9b023940-1cc1-455a-996e-166700750650', NULL, 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'da1178b9-e4b9-4b25-8578-987aa5a8ecd2', '2d3e0aed-84c9-48e8-b11f-00fad83288c6', '2024-05-07 10:48:49', '2024-05-07 10:48:49');
 
 INSERT INTO animaltrakker_metadata_table (id_animaltrakkermetadataid, database_version, created, modified) VALUES ('dd7ce5d0-4aa5-44cd-bfe4-97e35259430f', '6.0.0', '2024-07-23 10:15:53', '2024-09-29 07:29:35');
 
