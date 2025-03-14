@@ -1096,6 +1096,7 @@ CREATE TABLE "drug_lot_table"
 	, "drug_gone" INTEGER NOT NULL DEFAULT 0 CHECK (drug_gone = 0 OR drug_gone = 1) --BOOLEAN TRUE = 1 for all gone
 	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
 	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	, FOREIGN KEY (id_drugid) REFERENCES drug_table (id_drugid)
 	, FOREIGN KEY (id_drug_cost_id_unitsid) REFERENCES units_table (id_unitsid)
 	, CHECK ((drug_cost IS NULL AND id_drug_cost_id_unitsid IS NULL) OR (drug_cost IS NOT NULL AND id_drug_cost_id_unitsid IS NOT NULL))
 	);
