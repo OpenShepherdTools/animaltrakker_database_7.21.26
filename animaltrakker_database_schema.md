@@ -266,8 +266,6 @@ CREATE TABLE "animal_female_breeding_table"
 	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
 	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
 	, FOREIGN KEY (id_animalid) REFERENCES animal_table(id_animalid)
-	, FOREIGN KEY (number_animals_born) REFERENCES birth_type_table(id_birthtypeid)
-	, FOREIGN KEY (number_animals_weaned) REFERENCES birth_type_table(id_birthtypeid)
 	, FOREIGN KEY (id_animalmalebreedingid) REFERENCES animal_male_breeding_table(id_animalmalebreedingid)
 	);
 	
