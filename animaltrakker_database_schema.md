@@ -1464,14 +1464,14 @@ CREATE TABLE "owner_note_table"
 	);
 	
 CREATE TABLE "owner_registration_table" 
-	("id_ownerregistrationid" INTEGER PRIMARY KEY
+	("id_ownerregistrationid" TEXT PRIMARY KEY
 	, "membership_number" TEXT NOT NULL
 	, "id_contactid" TEXT
 	, "id_companyid" TEXT
 	, "id_registry_id_companyid" TEXT NOT NULL 
 	, "date_joined" TEXT CHECK (date_joined IS DATE (date_joined))
 	, "dues_paid_until" TEXT CHECK (dues_paid_until IS DATE (dues_paid_until))
-	, "date_resigned" TEXT CHECK (date_resigned IS TIME (date_resigned))
+	, "date_resigned" TEXT CHECK (date_resigned IS DATE (date_resigned))
 	, "online_password" TEXT --Note that access to on-line cannot make changes to the real database
 	, "id_registrymembershipregionid" TEXT
 	, "id_flockprefixid" TEXT
