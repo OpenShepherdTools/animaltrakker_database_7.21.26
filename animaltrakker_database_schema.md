@@ -1619,7 +1619,7 @@ CREATE TABLE "registry_info_table"
 	);
 	
 CREATE TABLE "registry_membership_region_table" 
-	("id_registrymembershipregionid" INTEGER PRIMARY KEY
+	("id_registrymembershipregionid" TEXT PRIMARY KEY
 	, "registry_id_companyid" TEXT NOT NULL
 	, "membership_region" TEXT NOT NULL
 	, "membership_region_number" INTEGER
