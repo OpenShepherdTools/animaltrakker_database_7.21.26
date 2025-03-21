@@ -1085,7 +1085,7 @@ CREATE TABLE "drug_lot_table"
 	, "drug_lot" TEXT
 	-- Drugs that never expire will have NULL in the drug_expire_date
 	-- Drugs where we never got the info but we know they do expire will have Unknown.
-	, "drug_expire_date" TEXT
+	, "drug_expire_date" TEXT CHECK(drug_expire_date IS NULL OR drug_expire_date = 'Unknown' OR drug_expire_date IS DATE(drug_expire_date))
 	, "drug_purchase_date" TEXT CHECK(drug_purchase_date IS DATE(drug_purchase_date))
 	, "drug_amount_purchased" TEXT
 	, "drug_cost" REAL CHECK(0.0 <= drug_cost)
