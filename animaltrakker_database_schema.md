@@ -455,7 +455,7 @@ CREATE TABLE "animal_registration_table"
 	, "id_registry_id_companyid" TEXT -- NULL means the animal is unregistered 
 	, "id_animalregistrationtypeid" TEXT 
 	, "id_flockbookid" TEXT 
-	, "registration_date" TEXT NOT NULL CHECK (registration_date IS DATE (registration_date)) -- birth date for unregistered animals
+	, "registration_date" TEXT CHECK (registration_date IS NULL OR registration_date IS DATE (registration_date)) -- birth date for unregistered animals
 	, "registration_description" TEXT
 	, "id_breeder_id_contactid" TEXT
 	, "id_breeder_id_companyid" TEXT
