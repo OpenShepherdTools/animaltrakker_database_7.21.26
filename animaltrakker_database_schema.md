@@ -24,7 +24,7 @@ CREATE TABLE "animal_alert_table"
 	, "id_animalid" TEXT NOT NULL 
 	, "alert" TEXT NOT NULL 
 	, "alert_date" TEXT NOT NULL CHECK (alert_date IS DATE (alert_date))
-	, "alert_time" TEXT CHECK (alert_time IS NULL OR alert_time IS TIME (alert_time))
+	, "alert_time" TEXT NOT NULL CHECK (alert_time IS TIME (alert_time))
 	, "id_alerttypeid" TEXT NOT NULL 
 	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
 	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
