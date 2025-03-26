@@ -24,7 +24,7 @@ CREATE TABLE "animal_alert_table"
 	, "id_animalid" TEXT NOT NULL 
 	, "alert" TEXT NOT NULL 
 	, "alert_date" TEXT NOT NULL CHECK (alert_date IS DATE (alert_date))
-	, "alert_time" TEXT CHECK (alert_time IS NULL OR alert_time IS TIME (alert_time))
+	, "alert_time" TEXT NOT NULL CHECK (alert_time IS TIME (alert_time))
 	, "id_alerttypeid" TEXT NOT NULL 
 	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
 	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
@@ -455,7 +455,7 @@ CREATE TABLE "animal_registration_table"
 	, "id_registry_id_companyid" TEXT -- NULL means the animal is unregistered 
 	, "id_animalregistrationtypeid" TEXT 
 	, "id_flockbookid" TEXT 
-	, "registration_date" TEXT NOT NULL CHECK (registration_date IS DATE (registration_date)) -- birth date for unregistered animals
+	, "registration_date" TEXT CHECK (registration_date IS NULL OR registration_date IS DATE (registration_date)) -- birth date for unregistered animals
 	, "registration_description" TEXT
 	, "id_breeder_id_contactid" TEXT
 	, "id_breeder_id_companyid" TEXT
