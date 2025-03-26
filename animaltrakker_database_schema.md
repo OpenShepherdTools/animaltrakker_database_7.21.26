@@ -1373,7 +1373,159 @@ CREATE TABLE "genetic_horn_type_table"
 	, UNIQUE(id_registry_id_companyid, horn_type)
 	, UNIQUE(id_registry_id_companyid, horn_type_abbrev)
 	);
-	
+
+CREATE TABLE "genetic_spider_lamb_table" 
+	("id_geneticspiderlambid" TEXT PRIMARY KEY
+	, "spider_lamb_alleles" TEXT NOT NULL UNIQUE
+	, "spider_lamb_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_batten_disease_table" 
+	("id_geneticbattendiseaseid" TEXT PRIMARY KEY
+	, "batten_disease_alleles" TEXT NOT NULL UNIQUE
+	, "batten_disease_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_callipyge_table" 
+	("id_geneticcallipygeid" TEXT PRIMARY KEY
+	, "callipyge_alleles" TEXT NOT NULL UNIQUE
+	, "callipyge_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_chondrodysplasia_table" 
+	("id_geneticchondrodysplasiaid" TEXT PRIMARY KEY
+	, "chondrodysplasia_alleles" TEXT NOT NULL UNIQUE
+	, "chondrodysplasia_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_dermatosparaxis_table" 
+	("id_geneticdermatosparaxisid" TEXT PRIMARY KEY
+	, "dermatosparaxis_alleles" TEXT NOT NULL UNIQUE
+	, "dermatosparaxis_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_epidermolysis_bullosa_junctionalis_table" 
+	("id_geneticepidermolysisbullosajunctionalisid" TEXT PRIMARY KEY
+	, "epidermolysis_bullosa_junctionalis_alleles" TEXT NOT NULL UNIQUE
+	, "epidermolysis_bullosa_junctionalis_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_fecundity_booroola_table" 
+	("id_geneticfecunditybooroolaid" TEXT PRIMARY KEY
+	, "fecundity_booroola_alleles" TEXT NOT NULL UNIQUE
+	, "fecundity_booroola_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_fecundity_gdf9_table" 
+	("id_geneticfecunditygdf9id" TEXT PRIMARY KEY
+	, "fecundity_gdf9_alleles" TEXT NOT NULL UNIQUE
+	, "fecundity_gdf9_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_gaucher_disease_table" 
+	("id_geneticgaucherdiseaseid" TEXT PRIMARY KEY
+	, "gaucher_disease_alleles" TEXT NOT NULL UNIQUE
+	, "gaucher_disease_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_glycogen_storage_disease_v_table" 
+	("id_geneticglycogenstoragediseasevid" TEXT PRIMARY KEY
+	, "glycogen_storage_disease_v_alleles" TEXT NOT NULL UNIQUE
+	, "glycogen_storage_disease_v_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_gm1_table" 
+	("id_geneticgm1id" TEXT PRIMARY KEY
+	, "gm1_alleles" TEXT NOT NULL UNIQUE
+	, "gm1_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_hypotrichosis_table" 
+	("id_genetichypotrichosisid" TEXT PRIMARY KEY
+	, "hypotrichosis_alleles" TEXT NOT NULL UNIQUE
+	, "hypotrichosis_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_lissencephaly_cerebellar_hypoplasia_table" 
+	("id_geneticlissencephalycerebellarhypoplasiaid" TEXT PRIMARY KEY
+	, "lissencephaly_cerebellar_hypoplasia_alleles" TEXT NOT NULL UNIQUE
+	, "lissencephaly_cerebellar_hypoplasia_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_motor_neuron_disease_table" 
+	("id_geneticmotorneurondiseaseid" TEXT PRIMARY KEY
+	, "motor_neuron_disease_alleles" TEXT NOT NULL UNIQUE
+	, "motor_neuron_disease_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_myotonia_table" 
+	("id_geneticmyotoniaid" TEXT PRIMARY KEY
+	, "myotonia_alleles" TEXT NOT NULL UNIQUE
+	, "myotonia_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_neuronal_ceroid_lipofuscinosis_table" 
+	("id_geneticneuronalceroidlipofuscinosisid" TEXT PRIMARY KEY
+	, "neuronal_ceroid_lipofuscinosis_alleles" TEXT NOT NULL UNIQUE
+	, "neuronal_ceroid_lipofuscinosis_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_porphyria_cutanea_tarda_table" 
+	("id_geneticporphyriacutaneatardaid" TEXT PRIMARY KEY
+	, "porphyria_cutanea_tarda_alleles" TEXT NOT NULL UNIQUE
+	, "porphyria_cutanea_tarda_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_rickets_table" 
+	("id_geneticricketsid" TEXT PRIMARY KEY
+	, "rickets_alleles" TEXT NOT NULL UNIQUE
+	, "rickets_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
+CREATE TABLE "genetic_vitamin_k_dependent_blood_coagulation_factors_table" 
+	("id_geneticvitaminkdependentbloodcoagulationfactorsid" TEXT PRIMARY KEY
+	, "vitamin_k_dependent_blood_coagulation_factors_alleles" TEXT NOT NULL UNIQUE
+	, "vitamin_k_dependent_blood_coagulation_factors_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	);
+
 CREATE TABLE "id_color_table" 
 	( "id_idcolorid" TEXT PRIMARY KEY
 	, "id_color_name" TEXT NOT NULL UNIQUE
@@ -3029,6 +3181,25 @@ INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_ch
 INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('82270054-40c2-4cfd-ba38-b82dec380821', 'genetic_codon171_table', 'Codon 171', '5', '2023-05-13 17:13:22', '2023-05-13 17:13:22');
 INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('52fee8a5-9b2d-4df7-b872-362eb9e2bc16', 'genetic_horn_type_table', 'Horn Type', '6', '2023-05-13 17:13:22', '2023-05-13 17:13:22');
 INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('0972486b-7b99-427e-b942-fa5ec88c2678', 'genetic_coat_color_table', 'Coat Color', '7', '2023-05-13 17:13:22', '2023-05-13 17:13:22');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('ed818b18-1bbb-4364-86fc-5db77721ab17', 'genetic_spider_lamb_table', 'Spider Lamb', '8', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('0370fd0f-2c50-4a6b-8457-fba9ba6cb297', 'genetic_batten_disease_table', 'Batten Disease', '9', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('e9b41ad2-52af-4e86-bcbc-5c180fced29e', 'genetic_callipyge_table', 'Callipyge', '10', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('d2d35fae-d162-48c1-8997-c4a71d2e4383', 'genetic_chondrodysplasia_table', 'Chondrodysplasia', '11', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('0223459f-e836-44a1-9156-eb23f09932aa', 'genetic_dermatosparaxis_table', 'Dermatosparaxis', '12', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('352425eb-d908-4bfd-a155-42a657491bf3', 'genetic_epidermolysis_bullosa_junctionalis_table', 'Epidermolysis Bullosa, Junctionalis', '13', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('0b2a255f-2e10-4b92-8c08-eb6df833f258', 'genetic_fecundity_booroola_table', 'Booroola', '14', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('b0878402-8068-4e17-b946-8dcd8bf1ca2f', 'genetic_fecundity_gdf9_table', 'GDF9', '15', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('b599d9b1-1bc0-4aa6-a2d5-b15b14a58faa', 'genetic_gaucher_disease_table', 'Gaucher disease', '16', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('51224f55-e49c-4a94-b6db-7ff80824ddfa', 'genetic_glycogen_storage_disease_v_table', 'Glycogen storage disease V', '17', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('c0029869-f9bd-4d1a-9a16-2f1b5bb57c5f', 'genetic_gm1_table', 'GM1', '18', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('eb4990da-e717-4b44-a763-4dd91b5fe378', 'genetic_hypotrichosis_table', 'Hypotrichosis', '19', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('4d898920-d9b7-4399-8071-b7010deb24b2', 'genetic_lissencephaly_cerebellar_hypoplasia_table', 'Lissencephaly and cerebellar hypoplasia', '20', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('81fbc6e3-2e6b-4c1d-b9e4-ae178e2d6c34', 'genetic_motor_neuron_disease_table', 'Motor neuron disease', '21', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('2c936c09-e32e-4884-ba2c-765f5be8e7ec', 'genetic_myotonia_table', 'Myotonia', '22', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('5d6a4d55-202e-4630-9c0b-3ef952de2012', 'genetic_neuronal_ceroid_lipofuscinosis_table', 'Neuronal ceroid lipofuscinosis', '23', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('e8b22465-c187-4712-ad4c-9eb224c70ec9', 'genetic_porphyria_cutanea_tarda_table', 'Porphyria cutanea tarda', '24', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('1291df41-5463-41df-bc65-bd2355f43438', 'genetic_rickets_table', 'Rickets', '25', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_characteristic_table (id_geneticcharacteristicid, genetic_characteristic_table_name, genetic_characteristic_table_display_name, genetic_characteristic_table_display_order, created, modified) VALUES ('9691a854-c377-45f6-a973-7a7567e1747c', 'genetic_vitamin_k_dependent_blood_coagulation_factors_table', 'Vitamin-K-dependent blood coagulation factors deficiency', '26', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
 
 INSERT INTO genetic_coat_color_table (id_geneticcoatcolorid, id_registry_id_companyid, coat_color, coat_color_abbrev, coat_color_display_order, created, modified) VALUES ('b5a2ba36-d592-48fb-bdb9-32be43bdb030', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'Black', 'Blk', '1', '2023-02-26 17:02:07', '2023-02-26 17:02:07');
 INSERT INTO genetic_coat_color_table (id_geneticcoatcolorid, id_registry_id_companyid, coat_color, coat_color_abbrev, coat_color_display_order, created, modified) VALUES ('d54cccca-4db8-4854-afb2-56940c3f7a32', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'Red', 'Red', '2', '2023-02-26 17:02:07', '2023-02-26 17:02:07');
@@ -3084,6 +3255,118 @@ INSERT INTO genetic_codon171_table (id_geneticcodon171id, codon171_alleles, codo
 INSERT INTO genetic_horn_type_table (id_genetichorntypeid, id_registry_id_companyid, horn_type, horn_type_abbrev, horn_type_display_order, created, modified) VALUES ('00b5641d-85d8-46ce-8186-9eaa675290fc', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'Polled', 'P', '1', '2024-04-01 09:25:42', '2024-04-01 09:25:42');
 INSERT INTO genetic_horn_type_table (id_genetichorntypeid, id_registry_id_companyid, horn_type, horn_type_abbrev, horn_type_display_order, created, modified) VALUES ('c8d2302a-0c43-4362-81c5-f0ccfd3f51b4', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'Horned', 'H', '2', '2024-04-01 09:25:42', '2024-04-01 09:25:42');
 INSERT INTO genetic_horn_type_table (id_genetichorntypeid, id_registry_id_companyid, horn_type, horn_type_abbrev, horn_type_display_order, created, modified) VALUES ('bcb954a7-7bae-4ca1-82cf-edff05ecdfc7', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'Scurred', 'S', '3', '2024-04-01 09:25:42', '2024-04-01 09:25:42');
+INSERT INTO genetic_spider_lamb_table (id_geneticspiderlambid, spider_lamb_alleles, spider_lamb_display_order, created, modified) VALUES ('53828af9-5f17-4094-9693-128a1b9b87ba', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_spider_lamb_table (id_geneticspiderlambid, spider_lamb_alleles, spider_lamb_display_order, created, modified) VALUES ('5d704900-54f5-48c1-bb2e-03dfa20f414d', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_spider_lamb_table (id_geneticspiderlambid, spider_lamb_alleles, spider_lamb_display_order, created, modified) VALUES ('09ba57fc-fa3a-497d-b4a0-70df12224def', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_spider_lamb_table (id_geneticspiderlambid, spider_lamb_alleles, spider_lamb_display_order, created, modified) VALUES ('95247c6f-635f-422a-9e83-f348fac9c5d0', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_batten_disease_table (id_geneticbattendiseaseid, batten_disease_alleles, batten_disease_display_order, created, modified) VALUES ('7da6ff87-49d6-42f3-a798-0c0a68ca535a', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_batten_disease_table (id_geneticbattendiseaseid, batten_disease_alleles, batten_disease_display_order, created, modified) VALUES ('f21d662e-8833-4bd8-a19d-23d72be5e73a', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_batten_disease_table (id_geneticbattendiseaseid, batten_disease_alleles, batten_disease_display_order, created, modified) VALUES ('e8e95ffc-e4f0-4107-b58e-4a9cbfeae038', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_batten_disease_table (id_geneticbattendiseaseid, batten_disease_alleles, batten_disease_display_order, created, modified) VALUES ('23df7760-1f35-4205-b06a-1a927c61a313', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_callipyge_table (id_geneticcallipygeid, callipyge_alleles, callipyge_display_order, created, modified) VALUES ('25607707-8540-4973-81ee-d77096809bab', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_callipyge_table (id_geneticcallipygeid, callipyge_alleles, callipyge_display_order, created, modified) VALUES ('2be38988-01ae-4402-9a84-dda8b378be41', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_callipyge_table (id_geneticcallipygeid, callipyge_alleles, callipyge_display_order, created, modified) VALUES ('7c735349-9c27-4c21-a725-ea4106e80b5d', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_callipyge_table (id_geneticcallipygeid, callipyge_alleles, callipyge_display_order, created, modified) VALUES ('2772e47d-9e33-4e60-8d4f-06525b92bde8', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_chondrodysplasia_table (id_geneticchondrodysplasiaid, chondrodysplasia_alleles, chondrodysplasia_display_order, created, modified) VALUES ('ce253000-68d6-42f6-b14d-6327a23be234', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_chondrodysplasia_table (id_geneticchondrodysplasiaid, chondrodysplasia_alleles, chondrodysplasia_display_order, created, modified) VALUES ('32a3b313-e267-470a-b564-9999798b83e9', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_chondrodysplasia_table (id_geneticchondrodysplasiaid, chondrodysplasia_alleles, chondrodysplasia_display_order, created, modified) VALUES ('85aeaeb0-283a-4039-bf1b-fcc3a7d5e129', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_chondrodysplasia_table (id_geneticchondrodysplasiaid, chondrodysplasia_alleles, chondrodysplasia_display_order, created, modified) VALUES ('c39f7a9f-e31c-407a-a0f7-4f8299eaebeb', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_dermatosparaxis_table (id_geneticdermatosparaxisid, dermatosparaxis_alleles, dermatosparaxis_display_order, created, modified) VALUES ('460fd4bc-e26a-4e49-8529-430c0c36df26', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_dermatosparaxis_table (id_geneticdermatosparaxisid, dermatosparaxis_alleles, dermatosparaxis_display_order, created, modified) VALUES ('e0237be0-feae-4350-a6ee-347b43cfa7ef', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_dermatosparaxis_table (id_geneticdermatosparaxisid, dermatosparaxis_alleles, dermatosparaxis_display_order, created, modified) VALUES ('273a9cd8-fdd6-4934-b6fd-e692ecd68b6e', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_dermatosparaxis_table (id_geneticdermatosparaxisid, dermatosparaxis_alleles, dermatosparaxis_display_order, created, modified) VALUES ('df223447-9a30-4ec9-88af-e727beaca2e9', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_epidermolysis_bullosa_junctionalis_table (id_geneticepidermolysisbullosajunctionalisid, epidermolysis_bullosa_junctionalis_alleles, epidermolysis_bullosa_junctionalis_display_order, created, modified) VALUES ('19b5cc19-4775-4a94-93a2-579e8cdfa6aa', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_epidermolysis_bullosa_junctionalis_table (id_geneticepidermolysisbullosajunctionalisid, epidermolysis_bullosa_junctionalis_alleles, epidermolysis_bullosa_junctionalis_display_order, created, modified) VALUES ('e94e0bbb-7371-4830-a843-9865e4a7348e', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_epidermolysis_bullosa_junctionalis_table (id_geneticepidermolysisbullosajunctionalisid, epidermolysis_bullosa_junctionalis_alleles, epidermolysis_bullosa_junctionalis_display_order, created, modified) VALUES ('1243bdaf-5d5a-446f-bf07-b29bb7a9f3c6', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_epidermolysis_bullosa_junctionalis_table (id_geneticepidermolysisbullosajunctionalisid, epidermolysis_bullosa_junctionalis_alleles, epidermolysis_bullosa_junctionalis_display_order, created, modified) VALUES ('99408b6b-3723-40fa-827e-6b7a9dab39eb', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_fecundity_booroola_table (id_geneticfecunditybooroolaid, fecundity_booroola_alleles, fecundity_booroola_display_order, created, modified) VALUES ('65b12d04-0d70-4536-b433-d27fd6b6eafb', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_fecundity_booroola_table (id_geneticfecunditybooroolaid, fecundity_booroola_alleles, fecundity_booroola_display_order, created, modified) VALUES ('68b7f8f6-1f13-4e58-b24c-2f9a597d6fce', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_fecundity_booroola_table (id_geneticfecunditybooroolaid, fecundity_booroola_alleles, fecundity_booroola_display_order, created, modified) VALUES ('6e23499d-97b3-4baa-9802-d3f55316b6b4', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_fecundity_booroola_table (id_geneticfecunditybooroolaid, fecundity_booroola_alleles, fecundity_booroola_display_order, created, modified) VALUES ('dc4f070a-c6df-4f2f-9666-474a7e2e412e', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_fecundity_gdf9_table (id_geneticfecunditygdf9id, fecundity_gdf9_alleles, fecundity_gdf9_display_order, created, modified) VALUES ('61673c00-9f22-447b-a475-752cb5db60fe', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_fecundity_gdf9_table (id_geneticfecunditygdf9id, fecundity_gdf9_alleles, fecundity_gdf9_display_order, created, modified) VALUES ('72887e36-0e3d-4f69-a3fd-7489c1058e39', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_fecundity_gdf9_table (id_geneticfecunditygdf9id, fecundity_gdf9_alleles, fecundity_gdf9_display_order, created, modified) VALUES ('3d276454-b57c-4357-bd55-7ae9512b72d3', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_fecundity_gdf9_table (id_geneticfecunditygdf9id, fecundity_gdf9_alleles, fecundity_gdf9_display_order, created, modified) VALUES ('5e255a48-256c-4f34-bddc-634033079cce', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_gaucher_disease_table (id_geneticgaucherdiseaseid, gaucher_disease_alleles, gaucher_disease_display_order, created, modified) VALUES ('dd9292d4-3162-4ed3-af7d-274c0a84e7a7', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_gaucher_disease_table (id_geneticgaucherdiseaseid, gaucher_disease_alleles, gaucher_disease_display_order, created, modified) VALUES ('3cf36ead-8c6c-409e-854e-9b54d23399c9', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_gaucher_disease_table (id_geneticgaucherdiseaseid, gaucher_disease_alleles, gaucher_disease_display_order, created, modified) VALUES ('bb67c23d-20ee-4937-a644-824d11897fa1', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_gaucher_disease_table (id_geneticgaucherdiseaseid, gaucher_disease_alleles, gaucher_disease_display_order, created, modified) VALUES ('7c5b33c7-b787-4cf4-8ce8-32983f449c9a', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_glycogen_storage_disease_v_table (id_geneticglycogenstoragediseasevid, glycogen_storage_disease_v_alleles, glycogen_storage_disease_v_display_order, created, modified) VALUES ('74be31f3-7058-4559-a358-ba2485a2cfd6', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_glycogen_storage_disease_v_table (id_geneticglycogenstoragediseasevid, glycogen_storage_disease_v_alleles, glycogen_storage_disease_v_display_order, created, modified) VALUES ('3d873f0f-0376-4c02-8684-96f1d2c1e1f1', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_glycogen_storage_disease_v_table (id_geneticglycogenstoragediseasevid, glycogen_storage_disease_v_alleles, glycogen_storage_disease_v_display_order, created, modified) VALUES ('452a6ec6-7705-4935-aea7-b3e0755101d2', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_glycogen_storage_disease_v_table (id_geneticglycogenstoragediseasevid, glycogen_storage_disease_v_alleles, glycogen_storage_disease_v_display_order, created, modified) VALUES ('93848332-2c6a-40e9-aef8-72eb126e90eb', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_gm1_table (id_geneticgm1id, gm1_alleles, gm1_display_order, created, modified) VALUES ('ff73fc5a-195a-44de-a8f1-5e4fe6421a87', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_gm1_table (id_geneticgm1id, gm1_alleles, gm1_display_order, created, modified) VALUES ('2fd952f5-c91e-48c9-b4f7-2290017c237b', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_gm1_table (id_geneticgm1id, gm1_alleles, gm1_display_order, created, modified) VALUES ('14a496a1-ab8b-4564-aae3-39e2292f3e5a', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_gm1_table (id_geneticgm1id, gm1_alleles, gm1_display_order, created, modified) VALUES ('7795e2fc-2536-4b9a-b822-a9a7246ef11f', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_hypotrichosis_table (id_genetichypotrichosisid, hypotrichosis_alleles, hypotrichosis_display_order, created, modified) VALUES ('a9e2f111-f652-4a98-8a44-05be002ac77d', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_hypotrichosis_table (id_genetichypotrichosisid, hypotrichosis_alleles, hypotrichosis_display_order, created, modified) VALUES ('c6bd8efe-08e8-4048-9bce-584be9c62806', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_hypotrichosis_table (id_genetichypotrichosisid, hypotrichosis_alleles, hypotrichosis_display_order, created, modified) VALUES ('eb5da594-e9da-4570-a830-925aaaa08522', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_hypotrichosis_table (id_genetichypotrichosisid, hypotrichosis_alleles, hypotrichosis_display_order, created, modified) VALUES ('018c4aff-def6-4f2d-9974-b113eb2abf17', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_lissencephaly_cerebellar_hypoplasia_table (id_geneticlissencephalycerebellarhypoplasiaid, lissencephaly_cerebellar_hypoplasia_alleles, lissencephaly_cerebellar_hypoplasia_display_order, created, modified) VALUES ('7cd35eba-7b31-42d7-aede-2bbdd0eece89', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_lissencephaly_cerebellar_hypoplasia_table (id_geneticlissencephalycerebellarhypoplasiaid, lissencephaly_cerebellar_hypoplasia_alleles, lissencephaly_cerebellar_hypoplasia_display_order, created, modified) VALUES ('749844d8-2219-42df-ac30-febe85214675', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_lissencephaly_cerebellar_hypoplasia_table (id_geneticlissencephalycerebellarhypoplasiaid, lissencephaly_cerebellar_hypoplasia_alleles, lissencephaly_cerebellar_hypoplasia_display_order, created, modified) VALUES ('95a854cf-40fd-4676-9fec-62be1c18f845', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_lissencephaly_cerebellar_hypoplasia_table (id_geneticlissencephalycerebellarhypoplasiaid, lissencephaly_cerebellar_hypoplasia_alleles, lissencephaly_cerebellar_hypoplasia_display_order, created, modified) VALUES ('aa4b002e-ac2d-49cb-85ab-f588e51ddb4a', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_motor_neuron_disease_table (id_geneticmotorneurondiseaseid, motor_neuron_disease_alleles, motor_neuron_disease_display_order, created, modified) VALUES ('94f015fd-16f6-4ca4-82c5-2eb97f5679fe', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_motor_neuron_disease_table (id_geneticmotorneurondiseaseid, motor_neuron_disease_alleles, motor_neuron_disease_display_order, created, modified) VALUES ('7a8d6452-a465-445f-8edf-6511e437f5a8', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_motor_neuron_disease_table (id_geneticmotorneurondiseaseid, motor_neuron_disease_alleles, motor_neuron_disease_display_order, created, modified) VALUES ('8b2d6a6c-a037-477b-88f7-d12c3a37fac8', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_motor_neuron_disease_table (id_geneticmotorneurondiseaseid, motor_neuron_disease_alleles, motor_neuron_disease_display_order, created, modified) VALUES ('3d716d4b-268a-4b61-8c8a-a49788217fe4', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_myotonia_table (id_geneticmyotoniaid, myotonia_alleles, myotonia_display_order, created, modified) VALUES ('421eb705-dac7-42ba-b33f-f355d1d93352', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_myotonia_table (id_geneticmyotoniaid, myotonia_alleles, myotonia_display_order, created, modified) VALUES ('7eabedbc-8cad-4871-ba40-5116de42d4ed', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_myotonia_table (id_geneticmyotoniaid, myotonia_alleles, myotonia_display_order, created, modified) VALUES ('3675474c-0968-4f87-9015-90696580b141', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_myotonia_table (id_geneticmyotoniaid, myotonia_alleles, myotonia_display_order, created, modified) VALUES ('504cdb25-1b4a-46ab-a59b-9e700320559b', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_neuronal_ceroid_lipofuscinosis_table (id_geneticneuronalceroidlipofuscinosisid, neuronal_ceroid_lipofuscinosis_alleles, neuronal_ceroid_lipofuscinosis_display_order, created, modified) VALUES ('634dd4c0-a0de-4b58-bffd-530bc372844e', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_neuronal_ceroid_lipofuscinosis_table (id_geneticneuronalceroidlipofuscinosisid, neuronal_ceroid_lipofuscinosis_alleles, neuronal_ceroid_lipofuscinosis_display_order, created, modified) VALUES ('7086f791-eee9-4952-870a-45f6c28109a6', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_neuronal_ceroid_lipofuscinosis_table (id_geneticneuronalceroidlipofuscinosisid, neuronal_ceroid_lipofuscinosis_alleles, neuronal_ceroid_lipofuscinosis_display_order, created, modified) VALUES ('72ca6eb1-cc16-4ed3-a4d6-787b29e568a8', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_neuronal_ceroid_lipofuscinosis_table (id_geneticneuronalceroidlipofuscinosisid, neuronal_ceroid_lipofuscinosis_alleles, neuronal_ceroid_lipofuscinosis_display_order, created, modified) VALUES ('a88a6b3f-a4b5-4a00-b606-20cddb3bff86', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_porphyria_cutanea_tarda_table (id_geneticporphyriacutaneatardaid, porphyria_cutanea_tarda_alleles, porphyria_cutanea_tarda_display_order, created, modified) VALUES ('62d0588e-7954-4e0f-be02-7ece725d7dca', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_porphyria_cutanea_tarda_table (id_geneticporphyriacutaneatardaid, porphyria_cutanea_tarda_alleles, porphyria_cutanea_tarda_display_order, created, modified) VALUES ('68b9cdeb-4f72-4882-b5c2-460785abe56f', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_porphyria_cutanea_tarda_table (id_geneticporphyriacutaneatardaid, porphyria_cutanea_tarda_alleles, porphyria_cutanea_tarda_display_order, created, modified) VALUES ('a445d069-18ac-4ad3-a804-51b9e7e54cee', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_porphyria_cutanea_tarda_table (id_geneticporphyriacutaneatardaid, porphyria_cutanea_tarda_alleles, porphyria_cutanea_tarda_display_order, created, modified) VALUES ('f08b5185-2210-4941-94d5-29e221e68f39', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_rickets_table (id_geneticricketsid, rickets_alleles, rickets_display_order, created, modified) VALUES ('b2b5d7ad-228a-4c02-aaa6-c8590e4c805b', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_rickets_table (id_geneticricketsid, rickets_alleles, rickets_display_order, created, modified) VALUES ('21905a3a-d806-411b-9003-de10dc8af037', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_rickets_table (id_geneticricketsid, rickets_alleles, rickets_display_order, created, modified) VALUES ('140acf7e-ad13-4e0c-8db4-72c166a35113', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_rickets_table (id_geneticricketsid, rickets_alleles, rickets_display_order, created, modified) VALUES ('9974942f-632c-41dd-8e97-01042a98142d', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+
+
+INSERT INTO genetic_vitamin_k_dependent_blood_coagulation_factors_table (id_geneticvitaminkdependentbloodcoagulationfactorsid, vitamin_k_dependent_blood_coagulation_factors_alleles, vitamin_k_dependent_blood_coagulation_factors_display_order, created, modified) VALUES ('245d7170-98d3-4271-b48e-5bb03f27ab0f', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_vitamin_k_dependent_blood_coagulation_factors_table (id_geneticvitaminkdependentbloodcoagulationfactorsid, vitamin_k_dependent_blood_coagulation_factors_alleles, vitamin_k_dependent_blood_coagulation_factors_display_order, created, modified) VALUES ('a105e1ea-79b8-4895-be0b-8719463b5e52', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_vitamin_k_dependent_blood_coagulation_factors_table (id_geneticvitaminkdependentbloodcoagulationfactorsid, vitamin_k_dependent_blood_coagulation_factors_alleles, vitamin_k_dependent_blood_coagulation_factors_display_order, created, modified) VALUES ('9c25d58d-e727-4610-a888-ebddc8c2999e', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
+INSERT INTO genetic_vitamin_k_dependent_blood_coagulation_factors_table (id_geneticvitaminkdependentbloodcoagulationfactorsid, vitamin_k_dependent_blood_coagulation_factors_alleles, vitamin_k_dependent_blood_coagulation_factors_display_order, created, modified) VALUES ('e32d8206-4720-427a-9241-6f04d29d2584', 'Unknown', '4', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
 
 INSERT INTO id_color_table (id_idcolorid, id_color_name, id_color_abbrev, id_color_display_order, created, modified) VALUES ('709c3963-bbe6-4524-bc9d-a0fc3b754e68', 'Yellow', 'Y', '2', '2023-09-17 10:26:51', '2023-09-17 10:26:51');
 INSERT INTO id_color_table (id_idcolorid, id_color_name, id_color_abbrev, id_color_display_order, created, modified) VALUES ('cb9dd5a1-70ab-4498-b7a2-81ba7c967d04', 'Purple', 'PR', '9', '2023-09-17 10:26:51', '2023-09-17 10:26:51');
