@@ -273,12 +273,10 @@ CREATE TABLE "animal_flock_prefix_table"
 	("id_animalflockprefixid" TEXT PRIMARY KEY
 	, "id_animalid" TEXT NOT NULL 
 	, "id_flockprefixid" TEXT NOT NULL
-	, "id_registry_id_companyid" TEXT NOT NULL --The particular Registry that this record is referring to. 
 	, "created" TEXT NOT NULL CONSTRAINT check_animal_flock_prefix_table_created_timestamp CHECK (created IS DATETIME (created))
 	, "modified" TEXT NOT NULL CONSTRAINT check_animal_flock_prefix_table_modified_timestamp CHECK (modified IS DATETIME (modified))
 	, CONSTRAINT fk_animal_flock_prefix_table_animal_id FOREIGN KEY (id_animalid) REFERENCES animal_table(id_animalid)
 	, CONSTRAINT fk_animal_flock_prefix_table_flock_prefix_id FOREIGN KEY (id_flockprefixid) REFERENCES flock_prefix_table(id_flockprefixid)
-	, CONSTRAINT fk_animal_flock_prefix_table_registry_company_id FOREIGN KEY (id_registry_id_companyid) REFERENCES company_table (id_companyid)
 	);
 	
 CREATE TABLE "animal_for_sale_table"
