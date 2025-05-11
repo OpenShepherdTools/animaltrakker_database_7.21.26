@@ -1671,6 +1671,20 @@ CREATE TABLE "premise_jurisdiction_table"
 	, "created" TEXT NOT NULL CONSTRAINT check_premise_jurisdiction_table_created_timestamp CHECK (created IS DATETIME (created))
 	, "modified" TEXT NOT NULL CONSTRAINT check_premise_jurisdiction_table_modified_timestamp CHECK (modified IS DATETIME (modified))
 	);
+
+CREATE TABLE "premise_nickname_table" 
+	("id_premisenicknameid" TEXT PRIMARY KEY
+	, "id_premiseid" TEXT NOT NULL 
+	, "premise_nickname" TEXT NOT NULL 
+	, "id_contactid" TEXT
+	, "id_companyid" TEXT
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	, FOREIGN KEY (id_premiseid) REFERENCES premise_table (id_premiseid)
+	, FOREIGN KEY (id_companyid) REFERENCES company_table( id_companyid)
+	, FOREIGN KEY (id_contactid) REFERENCES contact_table (id_contactid)
+	, CHECK ((id_contactid IS NULL AND id_companyid IS NOT NULL) OR (id_contactid IS NOT NULL AND id_companyid IS NULL))
+	);
 	
 CREATE TABLE "premise_table" 
 	("id_premiseid" TEXT PRIMARY KEY
