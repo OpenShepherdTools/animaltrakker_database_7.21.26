@@ -1876,7 +1876,7 @@ CREATE TABLE "related_registry_table"
 	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
 	, FOREIGN KEY (primary_registry_id_companyid) REFERENCES company_table (id_companyid)
 	, FOREIGN KEY (related_registry_id_companyid) REFERENCES company_table (id_companyid)
-	PRIMARY KEY (primary_registry_id_companyid, related_registry_id_companyid)
+	, PRIMARY KEY (primary_registry_id_companyid, related_registry_id_companyid)
 	);
 	
 CREATE TABLE "saved_evaluations_table" (
