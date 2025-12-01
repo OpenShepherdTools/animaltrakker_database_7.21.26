@@ -9,7 +9,7 @@ tags:
 
 #  [[animaltrakker_database_schema]]
 ```SQL
--- Version 6.0.0
+-- Version 6.1.0
 
 CREATE TABLE "alert_type_table"
 	("id_alerttypeid" TEXT PRIMARY KEY
@@ -1314,6 +1314,32 @@ CREATE TABLE "genetic_coat_color_table"
 	, CONSTRAINT unique_genetic_coat_color_table_registry_company_id_and_coat_color_abbrev UNIQUE(id_registry_id_companyid, coat_color_abbrev)
 	);
 	
+CREATE TABLE "genetic_coat_marking_table" 
+	("id_geneticcoatmarkingid" TEXT PRIMARY KEY
+	, "id_registry_id_companyid" TEXT NOT NULL 
+	, "coat_marking" TEXT NOT NULL
+	, "coat_marking_abbrev" TEXT NOT NULL
+	, "coat_marking_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	, FOREIGN KEY (id_registry_id_companyid) REFERENCES company_table (id_companyid)
+	, UNIQUE(id_registry_id_companyid, coat_marking)
+	, UNIQUE(id_registry_id_companyid, coat_marking_abbrev)
+	);
+
+CREATE TABLE "genetic_coat_pattern_table" 
+	("id_geneticcoatpatternid" TEXT PRIMARY KEY
+	, "id_registry_id_companyid" TEXT NOT NULL 
+	, "coat_pattern" TEXT NOT NULL
+	, "coat_pattern_abbrev" TEXT NOT NULL
+	, "coat_pattern_display_order" INTEGER NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	, FOREIGN KEY (id_registry_id_companyid) REFERENCES company_table (id_companyid)
+	, UNIQUE(id_registry_id_companyid, coat_marking)
+	, UNIQUE(id_registry_id_companyid, coat_marking_abbrev)
+	);
+	
 CREATE TABLE "genetic_codon112_table" 
 	("id_geneticcodon112id" TEXT PRIMARY KEY
 	, "codon112_alleles" TEXT NOT NULL CONSTRAINT unique_genetic_codon112_table_codon112_alleles UNIQUE
@@ -1590,6 +1616,15 @@ CREATE TABLE "management_group_table"
 	, CONSTRAINT unique_management_group_table_company_id_and_management_group UNIQUE(id_companyid, management_group)
 	);
 	
+CREATE TABLE "metadata_table"
+	("id_metadataid" TEXT PRIMARY KEY
+	, "property_name" TEXT UNIQUE
+	, "property_value" TEXT
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	, CHECK ((property_name IS NOT NULL) AND (property_value IS NOT NULL))
+	);
+	
 CREATE TABLE "owner_note_table" 
 -- Similar to the contacts_note_table but this one is for the registrar
 --	to enter notes on individual owners
@@ -1831,6 +1866,17 @@ CREATE TABLE "registry_privacy_table"
 	, "created" TEXT NOT NULL CONSTRAINT check_registry_privacy_table_created_timestamp CHECK (created IS DATETIME (created))
 	, "modified" TEXT NOT NULL CONSTRAINT check_registry_privacy_table_modified_timestamp CHECK (modified IS DATETIME (modified))
 	, CONSTRAINT fk_registry_privacy_table_registry_company_id FOREIGN KEY (registry_id_companyid) REFERENCES company_table (id_companyid)
+	);
+	
+CREATE TABLE "related_registry_table"
+	("primary_registry_id_companyid" TEXT  NOT NULL
+	, "related_registry_id_companyid" TEXT  NOT NULL
+	, "pedigree_fallback_priority" INTEGER  NOT NULL
+	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
+	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
+	, FOREIGN KEY (primary_registry_id_companyid) REFERENCES company_table (id_companyid)
+	, FOREIGN KEY (related_registry_id_companyid) REFERENCES company_table (id_companyid)
+	, PRIMARY KEY (primary_registry_id_companyid, related_registry_id_companyid)
 	);
 	
 CREATE TABLE "saved_evaluations_table" (
