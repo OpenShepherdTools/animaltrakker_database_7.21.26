@@ -9,7 +9,7 @@ tags:
 
 #  [[animaltrakker_database_schema]]
 ```SQL
--- Version 6.0.0
+-- Version 6.1.0
 
 CREATE TABLE "alert_type_table"
 	("id_alerttypeid" TEXT PRIMARY KEY
@@ -1314,7 +1314,7 @@ CREATE TABLE "genetic_coat_color_table"
 	, CONSTRAINT unique_genetic_coat_color_table_registry_company_id_and_coat_color_abbrev UNIQUE(id_registry_id_companyid, coat_color_abbrev)
 	);
 	
-	CREATE TABLE "genetic_coat_marking_table" 
+CREATE TABLE "genetic_coat_marking_table" 
 	("id_geneticcoatmarkingid" TEXT PRIMARY KEY
 	, "id_registry_id_companyid" TEXT NOT NULL 
 	, "coat_marking" TEXT NOT NULL
@@ -1618,7 +1618,7 @@ CREATE TABLE "management_group_table"
 	
 CREATE TABLE "metadata_table"
 	("id_metadataid" TEXT PRIMARY KEY
-	, "property_name" TEXT
+	, "property_name" TEXT UNIQUE
 	, "property_value" TEXT
 	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
 	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
@@ -1876,7 +1876,7 @@ CREATE TABLE "related_registry_table"
 	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
 	, FOREIGN KEY (primary_registry_id_companyid) REFERENCES company_table (id_companyid)
 	, FOREIGN KEY (related_registry_id_companyid) REFERENCES company_table (id_companyid)
-	PRIMARY KEY (primary_registry_id_companyid, related_registry_id_companyid)
+	, PRIMARY KEY (primary_registry_id_companyid, related_registry_id_companyid)
 	);
 	
 CREATE TABLE "saved_evaluations_table" (
@@ -2827,6 +2827,7 @@ INSERT INTO company_table (id_companyid,company,created,modified) VALUES ('40831
 INSERT INTO company_table (id_companyid,company,created,modified) VALUES ('3a7e2399-17fd-4a8f-af43-d66fde9e0539','American Black Welsh Mountain Sheep Association','2023-02-24 21:42:29','2023-02-24 21:42:29');
 INSERT INTO company_table (id_companyid,company,created,modified) VALUES ('dc9ffa44-049c-4b34-8430-61a442bbe025','American Chocolate Welsh Mountain Sheep Association','2023-02-24 21:42:29','2023-02-24 21:42:29');
 INSERT INTO company_table (id_companyid,company,created,modified) VALUES ('d2122a99-b1c1-419f-8e18-28e1112dc7a8','American White Welsh Mountain Sheep Association','2023-02-24 21:42:29','2023-02-24 21:42:29');
+
 INSERT INTO company_website_table (id_companywebsiteid, id_companyid, company_website, created, modified) VALUES ('95bd7784-0772-474b-b611-84a14deae6f2', 'e76333d0-4787-4aa0-b816-0ddbf273a634', 'optimallivestock.com', '2023-04-14 14:52:45', '2023-04-14 14:52:45');
 INSERT INTO company_website_table (id_companywebsiteid, id_companyid, company_website, created, modified) VALUES ('88896973-6b62-4da5-8a59-388a0fcdfe1f', '690885da-41bd-47bb-9daa-2671bcef08a8', 'www.AnimalTrakker.com', '2023-04-14 14:52:45', '2023-04-14 14:52:45');
 INSERT INTO company_website_table (id_companywebsiteid, id_companyid, company_website, created, modified) VALUES ('7fbd39bd-fef5-49b7-b38e-6361e3e9573a', '9917e913-4c44-432a-b946-bce5d9d5575f', 'www.GeneCheck.com', '2023-04-14 14:52:45', '2023-04-14 14:52:45');
