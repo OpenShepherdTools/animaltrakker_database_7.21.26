@@ -47,7 +47,7 @@
 - Added animal name to the animal_registration_table record to handle different names for the same animal in different registries. The name in the animal table is now the call or farm name or one of the registered names. It's up to the user to decide how to use that animal name field. 
 - Added fields in the animaltrakker_default_settings table to handle the contact and company changes, a user serial number and other fields as necessary.
 - Added saved_evaluations_table to store sets of evaluations for use later. 
-- Added animaltrakker_metadata_table to store a sematic version of the database schema.
+- Added animaltrakker_metadata_table to store a semantic version of the database schema.
 ## Version 4 (2024-04-27)
 
 ### Features
