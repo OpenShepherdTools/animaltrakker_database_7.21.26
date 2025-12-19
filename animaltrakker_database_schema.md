@@ -3492,6 +3492,9 @@ INSERT INTO id_type_table (id_idtypeid, id_type_name, id_type_abbrev, id_type_di
 INSERT INTO id_type_table (id_idtypeid, id_type_name, id_type_abbrev, id_type_display_order, created, modified) VALUES ('d8519b7a-be8d-4151-b0eb-6740ff015089', 'Unknown', 'Unk', '14', '2023-07-05 14:14:55', '2023-07-05 14:14:55');
 INSERT INTO id_type_table (id_idtypeid, id_type_name, id_type_abbrev, id_type_display_order, created, modified) VALUES ('9e5a4712-224b-4cff-ae07-c6b8d6ef7b3f', 'Carcass Lot', 'Carcass', '15', '2023-07-05 14:14:55', '2023-07-05 14:14:55');
 INSERT INTO id_type_table (id_idtypeid, id_type_name, id_type_abbrev, id_type_display_order, created, modified) VALUES ('3d2795d9-d0bf-46e6-8cef-3ff23bd0a7e1', 'Canadian Federal', 'Can Fed', '16', '2023-10-14 13:18:00', '2023-10-14 13:18:00');
+INSERT INTO id_type_table(id_idtypeid,id_type_name,id_type_abbrev,id_type_display_order,created,modified) VALUES ('2e8a9552-1ad3-43f8-a417-eefb3a79946a','NSIP_ID','NSIP',17,'2025-12-13 07:47:32','2025-12-13 07:47:32');
+INSERT INTO id_type_table(id_idtypeid,id_type_name,id_type_abbrev,id_type_display_order,created,modified) VALUES ('5434810e-4b52-4e88-9a02-c34b5b488205','Flock_54_BDI','Flock 54',18,'2025-12-13 07:47:32','2025-12-13 07:47:32');
+
 
 INSERT INTO inbreeding_calculation_type_table (id_inbreedingcalculationtypeid, inbreeding_calculation_type, inbreeding_calculation_type_display_order, created, modified) VALUES ('7aeedae6-f152-4242-9349-a63734895361', '8 Generation Path', '1', '2024-02-18 14:37:57', '2024-02-18 14:37:57');
 INSERT INTO inbreeding_calculation_type_table (id_inbreedingcalculationtypeid, inbreeding_calculation_type, inbreeding_calculation_type_display_order, created, modified) VALUES ('42e4986c-9975-4344-93af-6c81ba096aa8', '8 Generation Wright', '2', '2024-02-18 14:37:57', '2024-02-18 14:37:57');
