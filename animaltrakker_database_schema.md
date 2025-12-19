@@ -1039,11 +1039,12 @@ CREATE TABLE "custom_evaluation_traits_table"
 	("id_customevaluationtraitsid" TEXT PRIMARY KEY
 	, "id_evaluationtraitid" TEXT NOT NULL
 	, "custom_evaluation_item" TEXT NOT NULL
+	, "custom_evaluation_abbrev" TEXT NOT NULL
 	, "custom_evaluation_order" INTEGER NOT NULL
 	, "created" TEXT NOT NULL CONSTRAINT check_custom_evaluation_traits_table_created_timestamp CHECK (created IS DATETIME (created))
 	, "modified" TEXT NOT NULL CONSTRAINT check_custom_evaluation_traits_table_modified_timestamp CHECK (modified IS DATETIME (modified))
 	, CONSTRAINT fk_custom_evaluation_traits_table_evaluation_trait_id FOREIGN KEY (id_evaluationtraitid) REFERENCES evaluation_trait_table (id_evaluationtraitid)
-	, CONSTRAINT unique_custom_evaluation_traits_table_evaluation_trait_id_and_custom_evaluation_item UNIQUE(id_evaluationtraitid, custom_evaluation_item)
+	, CONSTRAINT unique_custom_evaluation_traits_table_evaluation_trait_id_and_custom_evaluation_item_and_custom_evaluation_abbrev UNIQUE(id_evaluationtraitid, custom_evaluation_item, custom_evaluation_abbrev)
 	);
 	
 CREATE TABLE "death_reason_table" 
@@ -2984,6 +2985,8 @@ INSERT INTO custom_evaluation_traits_table (id_customevaluationtraitsid, id_eval
 INSERT INTO custom_evaluation_traits_table (id_customevaluationtraitsid, id_evaluationtraitid, custom_evaluation_item, custom_evaluation_order, created, modified) VALUES ('e8f24d07-50e9-448f-a44d-95ca2656f679', '0c96e6f7-eb2e-406f-b639-d7d505f7ee3a', 'Satisfactory', '1', '2024-07-14 09:41:16', '2024-07-14 09:41:16');
 INSERT INTO custom_evaluation_traits_table (id_customevaluationtraitsid, id_evaluationtraitid, custom_evaluation_item, custom_evaluation_order, created, modified) VALUES ('d061f696-bcf4-4e1e-93f1-ea3029011f44', '0c96e6f7-eb2e-406f-b639-d7d505f7ee3a', 'Unsatisfactory', '2', '2024-07-14 09:41:16', '2024-07-14 09:41:16');
 INSERT INTO custom_evaluation_traits_table (id_customevaluationtraitsid, id_evaluationtraitid, custom_evaluation_item, custom_evaluation_order, created, modified) VALUES ('2731f09a-e2ea-42c0-8206-07d3acf29176', '0c96e6f7-eb2e-406f-b639-d7d505f7ee3a', 'Not Checked', '3', '2024-07-14 09:41:16', '2024-07-14 09:41:16');
+
+
 
 INSERT INTO death_reason_table (id_deathreasonid, death_reason, id_contactid, id_companyid, death_reason_display_order, created, modified) VALUES ('da1178b9-e4b9-4b25-8578-987aa5a8ecd2', 'Died Unknown', NULL, 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', '12', '2023-08-13 15:10:58', '2023-08-13 15:10:58');
 INSERT INTO death_reason_table (id_deathreasonid, death_reason, id_contactid, id_companyid, death_reason_display_order, created, modified) VALUES ('56c341d1-8f74-4c32-8ff7-54339346568b', 'Died Old Age', NULL, 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', '8', '2023-08-13 15:10:58', '2023-08-13 15:10:58');
