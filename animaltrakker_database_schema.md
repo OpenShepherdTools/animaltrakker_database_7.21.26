@@ -3892,6 +3892,9 @@ INSERT INTO tissue_sample_container_type_table (id_tissuesamplecontainertypeid, 
 INSERT INTO tissue_sample_container_type_table (id_tissuesamplecontainertypeid, tissue_sample_container_name, tissue_sample_container_abbrev, tissue_sample_container_display_order, created, modified) VALUES ('82383730-de9b-4566-b7f6-9a04e8dffc78', 'Yellow Top Tube', 'Yellow Top', '9', '2024-02-18 14:37:57', '2024-02-18 14:37:57');
 INSERT INTO tissue_sample_container_type_table (id_tissuesamplecontainertypeid, tissue_sample_container_name, tissue_sample_container_abbrev, tissue_sample_container_display_order, created, modified) VALUES ('8168413a-7ff9-49d2-830d-dd697756659c', 'White Top Tube', 'White Top', '10', '2024-02-23 13:40:13', '2024-02-23 13:40:13');
 INSERT INTO tissue_sample_container_type_table (id_tissuesamplecontainertypeid, tissue_sample_container_name, tissue_sample_container_abbrev, tissue_sample_container_display_order, created, modified) VALUES ('263d5e0e-caee-416e-a2b8-3671db36270a', 'Ziplock plastic bag', 'Plastic Bag', '11', '2024-09-30 14:08:10', '2024-09-30 14:08:10');
+INSERT INTO tissue_sample_container_type_table(id_tissuesamplecontainertypeid,tissue_sample_container_name,tissue_sample_container_abbrev,tissue_sample_container_display_order,created,modified) VALUES ('46c57df1-e556-4e40-b69f-9ee25a7ff5db','Nitrile Glove','Glove',12,'2025-12-04 05:54:36','2025-12-04 05:54:36');
+
+
 
 INSERT INTO tissue_sample_type_table (id_tissuesampletypeid, tissue_sample_type_name, tissue_sample_type_abbrev, tissue_sample_type_display_order, created, modified) VALUES ('e0988535-f057-4696-b324-61d8a7fe09f9', 'Blood', 'Bl', '1', '2023-09-17 10:26:51', '2023-09-17 10:26:51');
 INSERT INTO tissue_sample_type_table (id_tissuesampletypeid, tissue_sample_type_name, tissue_sample_type_abbrev, tissue_sample_type_display_order, created, modified) VALUES ('ae1e540e-4b62-4a15-9e9b-d1ff1bdf6675', 'Ear Punch', 'Ear', '2', '2023-09-17 10:26:51', '2023-09-17 10:26:51');
