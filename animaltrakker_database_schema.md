@@ -1207,6 +1207,7 @@ CREATE TABLE "embryo_stage_table"
 CREATE TABLE "evaluation_trait_table" 
 	("id_evaluationtraitid" TEXT PRIMARY KEY
 	, "trait_name" TEXT NOT NULL CONSTRAINT unique_evaluation_trait_table_trait_name UNIQUE
+	, "trait_abbrev" TEXT NOT NULL CONSTRAINT unique_evaluation_trait_table_trait_abbrev UNIQUE
 	, "id_evaluationtraittypeid" TEXT NOT NULL
 	, "evaluation_trait_display_order" INTEGER NOT NULL
 	, "id_unitstypeid" TEXT
