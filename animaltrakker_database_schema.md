@@ -1338,8 +1338,8 @@ CREATE TABLE "genetic_coat_pattern_table"
 	, "created" TEXT NOT NULL CHECK (created IS DATETIME (created))
 	, "modified" TEXT NOT NULL CHECK (modified IS DATETIME (modified))
 	, FOREIGN KEY (id_registry_id_companyid) REFERENCES company_table (id_companyid)
-	, UNIQUE(id_registry_id_companyid, coat_marking)
-	, UNIQUE(id_registry_id_companyid, coat_marking_abbrev)
+	, UNIQUE(id_registry_id_companyid, coat_pattern)
+	, UNIQUE(id_registry_id_companyid, coat_pattern_abbrev)
 	);
 	
 CREATE TABLE "genetic_codon112_table" 
