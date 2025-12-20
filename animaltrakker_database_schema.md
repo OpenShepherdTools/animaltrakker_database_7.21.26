@@ -4043,6 +4043,7 @@ INSERT INTO state_table(id_stateid,state_name,state_abbrev,id_countryid,state_di
 INSERT INTO state_table(id_stateid,state_name,state_abbrev,id_countryid,state_display_order,created,modified) VALUES ('6e5b33af-9884-4afa-9981-ea504b27ea0a','West Lothian','WLN','3cbe355a-b195-4ec2-aad6-e5ec3b5a12a7',75,'2025-12-04 05:54:36','2025-12-04 05:54:36');
 
 
+
 INSERT INTO tissue_sample_container_type_table (id_tissuesamplecontainertypeid, tissue_sample_container_name, tissue_sample_container_abbrev, tissue_sample_container_display_order, created, modified) VALUES ('526cec5c-5761-49b0-832c-cd9dae3288cb', 'Purple Top Tube', 'Purple Top', '1', '2024-02-18 14:37:57', '2024-02-18 14:37:57');
 INSERT INTO tissue_sample_container_type_table (id_tissuesamplecontainertypeid, tissue_sample_container_name, tissue_sample_container_abbrev, tissue_sample_container_display_order, created, modified) VALUES ('a37f432c-0b37-45f4-b0ca-79de6e76042e', 'Red Top Tube', 'Red Top', '2', '2024-02-18 14:37:57', '2024-02-18 14:37:57');
 INSERT INTO tissue_sample_container_type_table (id_tissuesamplecontainertypeid, tissue_sample_container_name, tissue_sample_container_abbrev, tissue_sample_container_display_order, created, modified) VALUES ('cd94c4de-0bf6-4577-8908-00f5ed66cc47', 'AllFlex TSU', 'TSU', '3', '2024-02-18 14:37:57', '2024-02-18 14:37:57');
