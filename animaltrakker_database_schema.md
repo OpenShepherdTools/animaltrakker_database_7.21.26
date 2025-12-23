@@ -3401,9 +3401,13 @@ INSERT INTO genetic_codon171_table (id_geneticcodon171id, codon171_alleles, codo
 INSERT INTO genetic_codon171_table (id_geneticcodon171id, codon171_alleles, codon171_display_order, created, modified) VALUES ('234f4e31-e087-40d8-89f9-fb2f274e9bcd', 'K?', '14', '2023-05-15 14:35:00', '2023-05-15 14:35:00');
 INSERT INTO genetic_codon171_table (id_geneticcodon171id, codon171_alleles, codon171_display_order, created, modified) VALUES ('de636060-7952-4108-8459-7e7a3bc226d4', 'HK', '11', '2023-05-15 14:35:00', '2023-05-15 14:35:00');
 
+
 INSERT INTO genetic_horn_type_table (id_genetichorntypeid, id_registry_id_companyid, horn_type, horn_type_abbrev, horn_type_display_order, created, modified) VALUES ('00b5641d-85d8-46ce-8186-9eaa675290fc', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'Polled', 'P', '1', '2024-04-01 09:25:42', '2024-04-01 09:25:42');
 INSERT INTO genetic_horn_type_table (id_genetichorntypeid, id_registry_id_companyid, horn_type, horn_type_abbrev, horn_type_display_order, created, modified) VALUES ('c8d2302a-0c43-4362-81c5-f0ccfd3f51b4', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'Horned', 'H', '2', '2024-04-01 09:25:42', '2024-04-01 09:25:42');
 INSERT INTO genetic_horn_type_table (id_genetichorntypeid, id_registry_id_companyid, horn_type, horn_type_abbrev, horn_type_display_order, created, modified) VALUES ('bcb954a7-7bae-4ca1-82cf-edff05ecdfc7', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'Scurred', 'S', '3', '2024-04-01 09:25:42', '2024-04-01 09:25:42');
+INSERT INTO genetic_horn_type_table (id_genetichorntypeid, id_registry_id_companyid, horn_type, horn_type_abbrev, horn_type_display_order, created, modified) VALUES ('69938116-07e5-495e-90fa-40f1fdd9df5c', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'Unknown', 'U', '4', '2025-12-23 06:56:08', '2025-12-23 06:56:08');
+
+
 INSERT INTO genetic_spider_lamb_table (id_geneticspiderlambid, spider_lamb_alleles, spider_lamb_display_order, created, modified) VALUES ('53828af9-5f17-4094-9693-128a1b9b87ba', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
 INSERT INTO genetic_spider_lamb_table (id_geneticspiderlambid, spider_lamb_alleles, spider_lamb_display_order, created, modified) VALUES ('5d704900-54f5-48c1-bb2e-03dfa20f414d', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
 INSERT INTO genetic_spider_lamb_table (id_geneticspiderlambid, spider_lamb_alleles, spider_lamb_display_order, created, modified) VALUES ('09ba57fc-fa3a-497d-b4a0-70df12224def', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
@@ -3696,7 +3700,7 @@ INSERT INTO registry_membership_type_table(id_registrymembershiptypeid,registry_
 INSERT INTO registry_membership_type_table(id_registrymembershiptypeid,registry_id_companyid,membership_type,membership_type_abbrev,membership_type_display_order,created,modified) VALUES ('76e3d277-c50d-49b4-b785-c8a8bcc0a3bb','ff8c7427-e235-4d5a-b218-00767ef8ae1b','Associate Registry','AR',4,'2025-12-13 12:48:33','2025-12-13 12:48:33');
 INSERT INTO registry_membership_type_table(id_registrymembershiptypeid,registry_id_companyid,membership_type,membership_type_abbrev,membership_type_display_order,created,modified) VALUES ('b87a001d-a7d4-4cb0-bbe5-777813ff4b27','ff8c7427-e235-4d5a-b218-00767ef8ae1b','Associate','A',5,'2025-12-13 12:48:33','2025-12-13 12:48:33');
 INSERT INTO registry_membership_type_table(id_registrymembershiptypeid,registry_id_companyid,membership_type,membership_type_abbrev,membership_type_display_order,created,modified) VALUES ('07a8e5f2-9150-475d-90d7-c4ab95089bce','ff8c7427-e235-4d5a-b218-00767ef8ae1b','Junior','J',6,'2025-12-13 12:48:33','2025-12-13 12:48:33');
-
+INSERT INTO registry_membership_type_table(id_registrymembershiptypeid,registry_id_companyid,membership_type,membership_type_abbrev,membership_type_display_order,created,modified) VALUES ('9247ae25-e774-4e1f-b047-923899f0d917','ff8c7427-e235-4d5a-b218-00767ef8ae1b','Non Member','N',7,'2025-12-21 07:53:43','2025-12-21 07:53:43');
 
 INSERT INTO registry_privacy_table(id_registryprivacyid,registry_id_companyid,registry_privacy,created,modified) VALUES ('c3a16484-1044-4241-b69a-de4901c16a20','3a7e2399-17fd-4a8f-af43-d66fde9e0539','Include Everything','2023-05-23 13:43:44','2023-05-23 13:43:44');
 INSERT INTO registry_privacy_table(id_registryprivacyid,registry_id_companyid,registry_privacy,created,modified) VALUES ('ed0c3d33-a419-41bb-8142-0795d040ac9c','3a7e2399-17fd-4a8f-af43-d66fde9e0539','Basic Only-Name, Region, Prefix and Member Number','2023-05-23 13:43:44','2023-05-23 13:43:44');
