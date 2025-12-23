@@ -3401,9 +3401,13 @@ INSERT INTO genetic_codon171_table (id_geneticcodon171id, codon171_alleles, codo
 INSERT INTO genetic_codon171_table (id_geneticcodon171id, codon171_alleles, codon171_display_order, created, modified) VALUES ('234f4e31-e087-40d8-89f9-fb2f274e9bcd', 'K?', '14', '2023-05-15 14:35:00', '2023-05-15 14:35:00');
 INSERT INTO genetic_codon171_table (id_geneticcodon171id, codon171_alleles, codon171_display_order, created, modified) VALUES ('de636060-7952-4108-8459-7e7a3bc226d4', 'HK', '11', '2023-05-15 14:35:00', '2023-05-15 14:35:00');
 
+
 INSERT INTO genetic_horn_type_table (id_genetichorntypeid, id_registry_id_companyid, horn_type, horn_type_abbrev, horn_type_display_order, created, modified) VALUES ('00b5641d-85d8-46ce-8186-9eaa675290fc', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'Polled', 'P', '1', '2024-04-01 09:25:42', '2024-04-01 09:25:42');
 INSERT INTO genetic_horn_type_table (id_genetichorntypeid, id_registry_id_companyid, horn_type, horn_type_abbrev, horn_type_display_order, created, modified) VALUES ('c8d2302a-0c43-4362-81c5-f0ccfd3f51b4', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'Horned', 'H', '2', '2024-04-01 09:25:42', '2024-04-01 09:25:42');
 INSERT INTO genetic_horn_type_table (id_genetichorntypeid, id_registry_id_companyid, horn_type, horn_type_abbrev, horn_type_display_order, created, modified) VALUES ('bcb954a7-7bae-4ca1-82cf-edff05ecdfc7', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'Scurred', 'S', '3', '2024-04-01 09:25:42', '2024-04-01 09:25:42');
+INSERT INTO genetic_horn_type_table (id_genetichorntypeid, id_registry_id_companyid, horn_type, horn_type_abbrev, horn_type_display_order, created, modified) VALUES ('69938116-07e5-495e-90fa-40f1fdd9df5c', 'ed382247-5cef-48ea-b7fe-b09491dc9ad6', 'Unknown', 'U', '4', '2025-12-23 06:56:08', '2025-12-23 06:56:08');
+
+
 INSERT INTO genetic_spider_lamb_table (id_geneticspiderlambid, spider_lamb_alleles, spider_lamb_display_order, created, modified) VALUES ('53828af9-5f17-4094-9693-128a1b9b87ba', 'Not a Carrier', '1', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
 INSERT INTO genetic_spider_lamb_table (id_geneticspiderlambid, spider_lamb_alleles, spider_lamb_display_order, created, modified) VALUES ('5d704900-54f5-48c1-bb2e-03dfa20f414d', 'Carrier', '2', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
 INSERT INTO genetic_spider_lamb_table (id_geneticspiderlambid, spider_lamb_alleles, spider_lamb_display_order, created, modified) VALUES ('09ba57fc-fa3a-497d-b4a0-70df12224def', 'Affected Animal', '3', '2025-03-26 12:45:47', '2025-03-26 12:45:47');
