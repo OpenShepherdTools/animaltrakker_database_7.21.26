@@ -3325,7 +3325,7 @@ INSERT INTO genetic_coat_color_table(id_geneticcoatcolorid,id_registry_id_compan
 INSERT INTO genetic_coat_color_table(id_geneticcoatcolorid,id_registry_id_companyid,coat_color,coat_color_abbrev,coat_color_display_order,created,modified) VALUES ('a1981ebd-d96b-416e-be54-54e72bc1fe36','ff8c7427-e235-4d5a-b218-00767ef8ae1b','Moorit','MRRT',11,'2025-12-13 07:33:52','2025-12-13 07:33:52');
 INSERT INTO genetic_coat_color_table(id_geneticcoatcolorid,id_registry_id_companyid,coat_color,coat_color_abbrev,coat_color_display_order,created,modified) VALUES ('84b1ad11-f50c-4bd1-ad27-eb20be57daca','ff8c7427-e235-4d5a-b218-00767ef8ae1b','Musket/AG Brown','AGBN',12,'2025-12-13 07:33:52','2025-12-13 07:33:52');
 INSERT INTO genetic_coat_color_table(id_geneticcoatcolorid,id_registry_id_companyid,coat_color,coat_color_abbrev,coat_color_display_order,created,modified) VALUES ('d15abbcf-3c39-4b4c-bd39-4cec34189cbd','ff8c7427-e235-4d5a-b218-00767ef8ae1b','Grey/Fading GreyAG Black','AGBK',13,'2025-12-13 07:33:52','2025-12-13 07:33:52');
-INSERT INTO genetic_coat_color_table(id_geneticcoatcolorid,id_registry_id_companyid,coat_color,coat_color_abbrev,coat_color_display_order,created,modified) VALUES ('9f9be293-2439-4b62-a77e-39caf7c34a42','ff8c7427-e235-4d5a-b218-00767ef8ae1b','Unknown','UNK',14,'2025-12-26 11:20:3:57','2025-12-26 11:20:3:5');
+INSERT INTO genetic_coat_color_table(id_geneticcoatcolorid,id_registry_id_companyid,coat_color,coat_color_abbrev,coat_color_display_order,created,modified) VALUES ('9f9be293-2439-4b62-a77e-39caf7c34a42','ff8c7427-e235-4d5a-b218-00767ef8ae1b','Unknown','UNK',14,'2025-12-26 11:20:57','2025-12-26 11:20:57');
 
 
 INSERT INTO genetic_coat_marking_table(id_geneticcoatmarkingid,id_registry_id_companyid,coat_marking,coat_marking_abbrev,coat_marking_display_order,created,modified) VALUES ('59106e8f-9f83-4398-8918-9b2c58530ce0','ff8c7427-e235-4d5a-b218-00767ef8ae1b','Bersugget','BERS',1,'2025-12-13 07:33:52','2025-12-13 07:33:52');
@@ -4253,5 +4253,6 @@ INSERT INTO units_type_table (id_unitstypeid, unit_type_name, units_type_display
 INSERT INTO units_type_table (id_unitstypeid, unit_type_name, units_type_display_order, created, modified) VALUES ('49638d1d-b964-48bd-86ac-498930612bc8', 'Real Number', '9', '2023-09-17 10:26:51', '2023-09-17 10:26:51');
 INSERT INTO units_type_table (id_unitstypeid, unit_type_name, units_type_display_order, created, modified) VALUES ('39f83e14-bff6-4cb1-af71-465cacc5bb67', 'Location Coordinates', '10', '2023-09-17 10:26:51', '2023-09-17 10:26:51');
 INSERT INTO units_type_table (id_unitstypeid, unit_type_name, units_type_display_order, created, modified) VALUES ('8e827095-d519-4db8-ac18-56e502c34431', 'Temperature', '11', '2024-09-13 11:16:18', '2024-09-13 11:16:18');
+INSERT INTO units_table(id_unitsid,units_name,units_abbrev,id_unitstypeid,units_display_order,created,modified) VALUES ('faf4f207-16e0-4367-87b5-45d679fb8399','Millimeter','mm','b7bc82f7-c97d-4cbc-8c9f-bd5388f3e8a5',21,'2025-12-04 05:54:36','2025-12-04 05:54:36');
 
 ```
