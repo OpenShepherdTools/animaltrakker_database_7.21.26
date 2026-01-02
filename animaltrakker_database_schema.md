@@ -2843,6 +2843,9 @@ INSERT INTO company_table (id_companyid,company,created,modified) VALUES ('d2122
 INSERT INTO company_table(id_companyid,company,created,modified) VALUES ('60a3ea6b-6a48-4e6b-b64c-0d7d8988301b','North American Shetland Sheepbreeders Association','2023-02-24 21:42:29','2023-02-24 21:42:29');
 INSERT INTO company_table(id_companyid,company,created,modified) VALUES ('ff8c7427-e235-4d5a-b218-00767ef8ae1b','Fine Fleece Shetland Sheep Association Inc','2025-12-04 05:54:36','2025-12-04 05:54:36');
 INSERT INTO company_table(id_companyid,company,created,modified) VALUES ('cf7bf25d-a3ce-4b7a-8a82-e8fba8ad8ee1','Shetland Sheep Society','2025-12-04 05:54:36','2025-12-04 05:54:36');
+INSERT INTO company_table(id_companyid,company,created,modified) VALUES ('cde7ec79-566b-441f-a6aa-b9281c25f609','Black Welsh Mountain Sheep Breeders'' Association','2023-02-24 21:42:29','2023-02-24 21:42:29');
+INSERT INTO company_table(id_companyid,company,created,modified) VALUES ('5d89623c-0711-4881-b9cf-296bab9f95cb','North American Black Welsh Mountain Sheep Registry','2023-02-24 21:42:29','2023-02-24 21:42:29');
+
 
 
 INSERT INTO company_website_table (id_companywebsiteid, id_companyid, company_website, created, modified) VALUES ('95bd7784-0772-474b-b611-84a14deae6f2', 'e76333d0-4787-4aa0-b816-0ddbf273a634', 'optimallivestock.com', '2023-04-14 14:52:45', '2023-04-14 14:52:45');
