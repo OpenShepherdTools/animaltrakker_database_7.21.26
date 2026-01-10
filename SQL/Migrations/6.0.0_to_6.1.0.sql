@@ -470,6 +470,7 @@ CREATE TABLE IF NOT EXISTS "related_registry_table"
 	, FOREIGN KEY (primary_registry_id_companyid) REFERENCES company_table (id_companyid)
 	, FOREIGN KEY (related_registry_id_companyid) REFERENCES company_table (id_companyid)
 	, PRIMARY KEY (primary_registry_id_companyid, related_registry_id_companyid)
+	, CONSTRAINT unique_related_registry_table_primary_registry_id_companyid_and_pedigree_fallback_priority UNIQUE(primary_registry_id_companyid, pedigree_fallback_priority)
   );
 
 -- Do nothing on conflicts here as the table is new and we are only interested in idempotence for the script.
