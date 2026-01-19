@@ -3570,6 +3570,9 @@ INSERT INTO id_location_table (id_idlocationid, id_location_name, id_location_ab
 INSERT INTO id_location_table (id_idlocationid, id_location_name, id_location_abbrev, id_location_display_order, created, modified) VALUES ('c6e2d2eb-2c22-45bc-8a18-830f22813629', 'Left Neck', 'LN', '9', '2023-09-17 10:26:51', '2023-09-17 10:26:51');
 INSERT INTO id_location_table (id_idlocationid, id_location_name, id_location_abbrev, id_location_display_order, created, modified) VALUES ('8491e41b-60d5-49c4-a80e-025cdaa67f46', 'Neck', 'N', '10', '2023-09-17 10:26:51', '2023-09-17 10:26:51');
 INSERT INTO id_location_table (id_idlocationid, id_location_name, id_location_abbrev, id_location_display_order, created, modified) VALUES ('95957011-64cd-4b10-970d-3f6d52cdf7f8', 'Not Applicable', 'NA', '11', '2024-08-24 11:36:27', '2024-08-24 11:36:27');
+INSERT INTO id_location_table (id_idlocationid, id_location_name, id_location_abbrev, id_location_display_order, created, modified) VALUES ('eb0c0a76-53dc-4a30-9e82-05b19cd3a812', 'Collar', 'COL', '12', '2026-01-19 10:33:26', '2026-01-19 10:33:26');
+
+
 
 INSERT INTO id_remove_reason_table (id_idremovereasonid, id_remove_reason, id_remove_reason_display_order, created, modified) VALUES ('be98c69d-e7c5-4b0b-b2c3-d2bed29a9362', 'Lost', '1', '2023-03-14 14:49:12', '2023-03-14 14:49:12');
 INSERT INTO id_remove_reason_table (id_idremovereasonid, id_remove_reason, id_remove_reason_display_order, created, modified) VALUES ('668b9bdf-77ac-4f44-a37a-fd37e0e3c57f', 'Unreadable', '2', '2023-03-14 14:49:12', '2023-03-14 14:49:12');
@@ -3579,6 +3582,7 @@ INSERT INTO id_remove_reason_table (id_idremovereasonid, id_remove_reason, id_re
 INSERT INTO id_remove_reason_table (id_idremovereasonid, id_remove_reason, id_remove_reason_display_order, created, modified) VALUES ('abe06f29-4250-460f-84e4-28ee8e7fcc3e', 'Wore Off', '6', '2023-03-14 14:49:12', '2023-03-14 14:49:12');
 INSERT INTO id_remove_reason_table (id_idremovereasonid, id_remove_reason, id_remove_reason_display_order, created, modified) VALUES ('1e548000-988d-4d33-9671-afd219590895', 'Replaced', '7', '2023-03-14 14:49:12', '2023-03-14 14:49:12');
 INSERT INTO id_remove_reason_table (id_idremovereasonid, id_remove_reason, id_remove_reason_display_order, created, modified) VALUES ('8658866c-2e00-4367-aea4-9a3998066cc0', 'Correct Tag Data', '8', '2023-03-14 14:49:12', '2023-03-14 14:49:12');
+
 
 INSERT INTO id_type_table (id_idtypeid, id_type_name, id_type_abbrev, id_type_display_order, created, modified) VALUES ('d13a17a0-33c9-4590-850c-63a07d504993', 'Federal Scrapie', 'Fed', '4', '2023-09-17 10:26:51', '2023-09-17 10:26:51');
 INSERT INTO id_type_table (id_idtypeid, id_type_name, id_type_abbrev, id_type_display_order, created, modified) VALUES ('50f1c64f-e56e-420e-8150-9347fe51c0c1', 'Electronic', 'EID', '1', '2023-09-17 10:26:51', '2023-09-17 10:26:51');
@@ -3596,8 +3600,11 @@ INSERT INTO id_type_table (id_idtypeid, id_type_name, id_type_abbrev, id_type_di
 INSERT INTO id_type_table (id_idtypeid, id_type_name, id_type_abbrev, id_type_display_order, created, modified) VALUES ('d8519b7a-be8d-4151-b0eb-6740ff015089', 'Unknown', 'Unk', '14', '2023-07-05 14:14:55', '2023-07-05 14:14:55');
 INSERT INTO id_type_table (id_idtypeid, id_type_name, id_type_abbrev, id_type_display_order, created, modified) VALUES ('9e5a4712-224b-4cff-ae07-c6b8d6ef7b3f', 'Carcass Lot', 'Carcass', '15', '2023-07-05 14:14:55', '2023-07-05 14:14:55');
 INSERT INTO id_type_table (id_idtypeid, id_type_name, id_type_abbrev, id_type_display_order, created, modified) VALUES ('3d2795d9-d0bf-46e6-8cef-3ff23bd0a7e1', 'Canadian Federal', 'Can Fed', '16', '2023-10-14 13:18:00', '2023-10-14 13:18:00');
-INSERT INTO id_type_table(id_idtypeid,id_type_name,id_type_abbrev,id_type_display_order,created,modified) VALUES ('2e8a9552-1ad3-43f8-a417-eefb3a79946a','NSIP_ID','NSIP',17,'2025-12-13 07:47:32','2025-12-13 07:47:32');
-INSERT INTO id_type_table(id_idtypeid,id_type_name,id_type_abbrev,id_type_display_order,created,modified) VALUES ('5434810e-4b52-4e88-9a02-c34b5b488205','Flock_54_BDI','Flock 54',18,'2025-12-13 07:47:32','2025-12-13 07:47:32');
+INSERT INTO id_type_table(id_idtypeid,id_type_name,id_type_abbrev,id_type_display_order,created,modified) VALUES ('2e8a9552-1ad3-43f8-a417-eefb3a79946a','NSIP ID','NSIP',17,'2025-12-13 07:47:32','2025-12-13 07:47:32');
+INSERT INTO id_type_table(id_idtypeid,id_type_name,id_type_abbrev,id_type_display_order,created,modified) VALUES ('5434810e-4b52-4e88-9a02-c34b5b488205','Flock 54 BDI','Flock 54',18,'2025-12-13 07:47:32','2025-12-13 07:47:32');
+INSERT INTO id_type_table(id_idtypeid,id_type_name,id_type_abbrev,id_type_display_order,created,modified) VALUES ('4d4d6d62-f7b7-4158-99f3-d794ab7ad9ba','US Animal ID Num','AIN',19,'2026-01-19 10:33:26','2026-01-19 10:33:26');
+INSERT INTO id_type_table(id_idtypeid,id_type_name,id_type_abbrev,id_type_display_order,created,modified) VALUES ('4ea6ee47-2077-4c38-900d-64f6d2f07bba','Microchip','Chip',20,'2026-01-19 10:33:26','2026-01-19 10:33:26');
+INSERT INTO id_type_table(id_idtypeid,id_type_name,id_type_abbrev,id_type_display_order,created,modified) VALUES ('a2af11e6-be3f-4875-9764-ab82027b1157','Hot Brand','Brand',21,'2026-01-19 10:33:26','2026-01-19 10:33:26');
 
 
 INSERT INTO inbreeding_calculation_type_table (id_inbreedingcalculationtypeid, inbreeding_calculation_type, inbreeding_calculation_type_display_order, created, modified) VALUES ('7aeedae6-f152-4242-9349-a63734895361', '8 Generation Path', '1', '2024-02-18 14:37:57', '2024-02-18 14:37:57');
