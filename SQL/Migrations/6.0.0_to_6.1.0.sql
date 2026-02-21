@@ -438,6 +438,8 @@ INSERT INTO genetic_coat_pattern_table(id_geneticcoatpatternid,id_registry_id_co
 VALUES ('819cfdb5-aa82-4187-bad6-1671629d6306','ff8c7427-e235-4d5a-b218-00767ef8ae1b','Sweep','SWEEP',8,'2025-12-13 07:33:52','2025-12-13 07:33:52')
 ON CONFLICT(id_geneticcoatpatternid) DO NOTHING; 
 
+INSERT INTO genetic_coat_pattern_table(id_geneticcoatpatternid,id_registry_id_companyid,coat_pattern,coat_pattern_abbrev,coat_pattern_display_order,created,modified) VALUES ('5f430e61-1fa0-4718-9b02-7fdf95c4de7d','ff8c7427-e235-4d5a-b218-00767ef8ae1b','No Pattern','NONE',9,'2025-12-13 07:33:52','2025-12-13 07:33:52');
+ON CONFLICT(id_geneticcoatpatternid) DO NOTHING;
 --------------------------------------------------------------------------------------
 -- Add metadata_table and seed data
 --------------------------------------------------------------------------------------
