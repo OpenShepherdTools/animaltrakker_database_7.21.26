@@ -1115,3 +1115,32 @@ INSERT INTO units_table(id_unitsid,units_name,units_abbrev,id_unitstypeid,units_
 VALUES ('faf4f207-16e0-4367-87b5-45d679fb8399','Millimeter','mm','b7bc82f7-c97d-4cbc-8c9f-bd5388f3e8a5',21,'2025-12-04 05:54:36','2025-12-04 05:54:36')
 ON CONFLICT(id_unitsid) DO NOTHING;
 
+--------------------------------------------------------------------------------------
+-- Ensure Sex Table Sex Standard Abbreviations for Spayed Sexes are SP
+--------------------------------------------------------------------------------------
+
+UPDATE sex_table
+SET sex_abbrev_standard = 'SP', modified = '2026-04-03 16:13:00'
+WHERE id_sexid IN (
+      '79184358-1b5f-4e5e-811f-0dae722ea469'
+    , '5ba27366-8880-4f59-9e88-e593a40919f1'
+    , 'ca5b2865-4508-4dd5-9254-35cf678f3439'
+    , '566868de-74e5-4d5c-a945-97cf34d33efe'
+    , '109dfd64-79b7-4164-bfaa-2f000e214b62'
+    , 'b436d6a8-cf86-4866-915e-c4e084dbca90'
+) AND sex_abbrev_standard <> 'SP';
+
+--------------------------------------------------------------------------------------------------------
+-- Update saved_evaluations_table is_system_only to be false for additional system provided evaluations
+--------------------------------------------------------------------------------------------------------
+
+UPDATE saved_evaluations_table
+SET is_system_only = 0, modified = '2026-03-31 15:49:00'
+WHERE id_savedevaluationsid IN (
+      'f5efab5f-d4e1-48dc-b122-5e2ef7fc36f9' -- Simple Lambing
+    , '01040d27-4019-4e30-8149-dc22c070980e' -- Simple Sort
+    , 'b1f535e0-ab49-4497-8784-7fefc9c2a0a6' -- Male Breeding Soundness
+    , '129b3b03-2de2-4200-8480-b5df6f3cc8ff' -- Optimal Livestock Ewe Ultrasound
+    , 'a42e39e3-c892-4783-b5bc-2665f1cc8d2c' -- Suck Reflex
+    , '2402f686-9be9-4247-b925-e37c36906007' -- Simple Births
+);
